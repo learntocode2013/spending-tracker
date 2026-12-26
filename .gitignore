@@ -1,0 +1,67 @@
+# This file tells Git which files to skip, so they never reach GitHub.
+
+# Secrets: passwords and API keys
+.env
+.env.*
+*.env
+.envrc
+.streamlit/secrets.toml
+secrets.*
+*secret*.json
+credentials*
+password*
+passwords*
+api_key*
+apikey*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Bank data: skip everything in data/ except the fake sample file
+/data/*
+!/data/sample_statement.csv
+
+# Python temporary files and installed packages
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+
+# Other temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+tmp/
+temp/
+
+# Large files
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+*.dmg
+*.iso
+*.mp4
+*.mov
+*.sqlite
+*.sqlite3
+*.db
+
+# Computer and code editor settings
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
