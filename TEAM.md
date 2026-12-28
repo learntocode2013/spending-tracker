@@ -14,7 +14,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 - **Purpose:** Hand out tasks, count tries, and commit passed work.
 - **Input:** `SPEC.md` and the four files in `work`.
 - **Output:** An up-to-date `work/status.md`, and one commit per passed task.
-- **Allowed:** Read all files, write `work/status.md`, and commit on this computer.
+- **Allowed:** Read all files, write `work/status.md`, set a passed task to "done" in `work/tasks.md`, and commit on this computer.
 - **Never:** Write app code or tests, change the Tester's answer, or skip a human gate.
 - **Done means:** Every task is passed and committed, or dropped by me, and I have seen the result.
 - **Limit:** One task in progress at a time.
@@ -32,7 +32,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 - **Purpose:** Build one task.
 - **Input:** One approved task from `work/tasks.md`, and `work/status.md`. For a retry, also `work/test-report.md`.
 - **Output:** Working code, and a short entry in `work/build-notes.md`: what changed and how to check it.
-- **Allowed:** Edit the app's code, run the app and the tests, and read the sample data.
+- **Allowed:** Edit the app's code, run the app and the tests, read the sample data, and set its own task to "ready for testing" in `work/tasks.md`.
 - **Never:** Change `data/sample_statement.csv` or `SPEC.md`, edit the tests, commit, make the app save uploaded files, or install a package or tool before I say yes. If a test looks wrong, it says so in its notes.
 - **Done means:** The app runs without errors, the task's Done means is met, and the notes are written.
 - **Limit:** One task at a time, with the try limits in section 4.
@@ -48,7 +48,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 
 ## 2. Artifacts
 
-- **`work/tasks.md`**: written by the Planner. Read by me, the team lead, Builder and Tester.
+- **`work/tasks.md`**: written by the Planner. The Builder and the team lead may change only a task's Status. Read by me, the team lead, Builder and Tester.
 - **`work/build-notes.md`**: written by the Builder. Read by the team lead and Tester.
 - **`work/test-report.md`**: written by the Tester. Read by the team lead and Builder.
 - **`work/status.md`**: written by the team lead, with my goal and decisions in my own words. Read by everyone.
@@ -59,7 +59,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 2. I approve `work/tasks.md`, or send it back to the Planner.
 3. The team lead gives **one** task to the Builder, then sends the finished task to the Tester.
 4. The Tester answers:
-   - **Pass:** the team lead commits and moves to the next task.
+   - **Pass:** the team lead sets the task to "done", commits, and moves to the next task.
    - **Revise:** back to the Builder with the reason.
    - **Escalate:** stop and ask me. My answer goes in `work/status.md` before work continues.
 5. After the last task, the team lead shows me the result.
