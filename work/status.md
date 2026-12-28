@@ -4,7 +4,7 @@
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
 ## Current task
-Task 1: Show the sample data (not started yet)
+Task 2: Upload a CSV file (not started yet)
 
 ## Tries used (out of 3)
 0 out of 3
@@ -21,3 +21,4 @@ Nothing right now
 
 ## My decisions
 - 2026-12-28: I approved the plan in work/tasks.md (7 tasks).
+- 2026-12-28: I checked task 1 myself, and it meets its Done means. It was committed without a Tester pass, because the Tester does not exist yet.

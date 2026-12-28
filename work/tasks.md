@@ -8,7 +8,7 @@
      - The total shows $1,933.68.
      - All amounts are shown in dollars ($).
    - **Depends on:** none
-   - **Status:** todo
+   - **Status:** done
 
 2. **Upload a CSV file**
    - **Goal:** Let the user upload a CSV file with the columns `date,description,amount`, and show it the same way as the sample data.
