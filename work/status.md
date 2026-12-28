@@ -10,7 +10,8 @@ None yet
 0
 
 ## Waiting for my approval
-Nothing yet
+- The goal. Suggested: "Build version 1 so that every check under 'Done means' in SPEC.md passes."
+- Starting the Planner.
 
 ## Open questions
 None yet
