@@ -18,7 +18,7 @@
      - The page says: "Demo only. Do not upload a real bank statement."
      - The code does not save the uploaded file.
    - **Depends on:** 1
-   - **Status:** todo
+   - **Status:** done
 
 3. **Clear message for a wrong file**
    - **Goal:** When an uploaded file cannot be used, show a message in simple words that says what is wrong.

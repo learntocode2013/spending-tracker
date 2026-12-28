@@ -23,5 +23,14 @@ def show_payments(payments):
 
 st.title("Spending Tracker")
 
+st.warning("Demo only. Do not upload a real bank statement.")
+
+# The uploaded file is only kept in memory. We never save it.
+uploaded_file = st.file_uploader("Upload a CSV file (date,description,amount)", type="csv")
+
 if st.button("Try the sample data"):
     show_payments(pd.read_csv(SAMPLE_FILE))
+elif uploaded_file is not None:
+    # Go back to the start of the file, in case the page has already read it once.
+    uploaded_file.seek(0)
+    show_payments(pd.read_csv(uploaded_file))
