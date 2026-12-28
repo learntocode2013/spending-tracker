@@ -33,9 +33,9 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 - **Input:** One approved task from `work/tasks.md`, and `work/status.md`. For a retry, also `work/test-report.md`.
 - **Output:** Working code, and a short entry in `work/build-notes.md`: what changed and how to check it.
 - **Allowed:** Edit the app's code, run the app and the tests, and read the sample data.
-- **Never:** Change `data/sample_statement.csv` or `SPEC.md`, edit the tests, commit, make the app save uploaded files, or install a package before I say yes. If a test looks wrong, it says so in its notes.
+- **Never:** Change `data/sample_statement.csv` or `SPEC.md`, edit the tests, commit, make the app save uploaded files, or install a package or tool before I say yes. If a test looks wrong, it says so in its notes.
 - **Done means:** The app runs without errors, the task's Done means is met, and the notes are written.
-- **Limit:** One task at a time, at most 3 tries.
+- **Limit:** One task at a time, with the try limits in section 4.
 
 ### Tester
 - **Purpose:** Check each finished task against its Done means and `SPEC.md`.
@@ -82,5 +82,6 @@ Always ask me before:
 - spending money
 - deleting data or files
 - contacting real people
-- installing a package
-- using real bank data (it never goes in the code or on GitHub)
+- installing a package or tool
+
+Never use real bank data. If a task seems to need it, stop and ask me.

@@ -17,7 +17,7 @@
 - Follow the contracts, workflow, and rules in TEAM.md. Keep work/status.md up to date.
 
 ## Saving work (Git and GitHub)
-- After finishing each task, make a commit with a short, clear message that says what changed. Commit app code only after a pass from the Tester (see TEAM.md). At the end of each session, ask me before uploading to GitHub. Never commit secrets, passwords, or API keys.
+- After each task passes the Tester, make a commit with a short, clear message that says what changed. Changes to documents only can be committed without the Tester. At the end of each session, ask me before uploading to GitHub. Never commit secrets, passwords, or API keys.
 
 ## Safety rules
 - Never use real personal data, passwords, or API keys in the code. Use fake sample data.

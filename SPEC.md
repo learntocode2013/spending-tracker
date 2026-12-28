@@ -20,7 +20,7 @@ Students and young professionals who download their bank statement as a CSV file
    - Large purchase: over $200, except rent
    - Much higher than usual: more than 3 times the typical (median) amount for that shop, if it appears at least 3 times
    - Possible double charge: same shop, same amount, same day
-   - New subscription: not on our list of known ones (Netflix, Spotify, Cloud Storage Plus)
+   - New subscription: a payment in the Subscriptions category that is not Netflix, Spotify or Cloud Storage Plus
 
 ## Not in version 1
 - Connecting to a bank
