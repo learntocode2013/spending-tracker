@@ -1,5 +1,8 @@
 # Status
 
+## Goal
+Not set yet
+
 ## Current task
 None yet
 
@@ -10,4 +13,7 @@ None yet
 Nothing yet
 
 ## Open questions
+None yet
+
+## My decisions
 None yet
