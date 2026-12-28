@@ -4,10 +4,10 @@
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
 ## Now
-- **Current task:** Task 6: Flag large purchases and new subscriptions (not started yet)
+- **Current task:** Task 7: Flag much higher charges and double charges (not started yet)
 - **Tries used:** 0 out of 3
 - **Last verdict:** None yet
-- **Next owner:** Builder
+- **Next owner:** Me (say when to start task 7), then Builder
 
 ## History
 _Every step of the loop adds one short line at the end: the task, which agent worked, and what happened._
@@ -24,9 +24,14 @@ _Every step of the loop adds one short line at the end: the task, which agent wo
 - Task 5: Builder built it, ready for testing.
 - Task 5: Tester checked it, verdict pass, 0 out of 3 tries used.
 - Task 5: I gave my OK. Team lead marked it done and committed it.
+- Task 6: Team lead gave the task to the Builder.
+- Task 6: Builder built it, ready for testing.
+- Task 6: Tester checked it, verdict pass, 0 out of 3 tries used.
+- Task 6: I gave my OK. Team lead marked it done and committed it.
 
 ## Waiting for my approval
-Nothing right now
+- Start the loop on task 7.
+- Upload tasks 4, 5 and 6 to GitHub.
 
 ## Open questions
 1. Is putting the app online part of version 1? Suggested: do it as a separate step after all tasks pass, with my OK.
@@ -45,3 +50,4 @@ Nothing right now
 - 2026-12-28: Task 4 passed the Tester on the first check, and I gave my OK.
 - 2026-12-28: Task 5 passed the Tester on the first check, and I gave my OK.
 - 2026-12-28: Keep the rent rule as it is. Any description with the word "rent" counts as Rent, even "Car rent", so it is never flagged as a large purchase.
+- 2026-12-28: Task 6 passed the Tester on the first check, and I gave my OK.

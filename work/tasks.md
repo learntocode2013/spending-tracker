@@ -60,7 +60,7 @@
      - These two rules flag nothing else in the sample data. Rent ($650.00) is not flagged.
      - In a fake test file, a payment of exactly $200.00 is not flagged, and one of $200.01 is.
    - **Depends on:** 2, 4
-   - **Status:** todo
+   - **Status:** done
 
 7. **Flag much higher charges and double charges**
    - **Goal:** Add the last two rules: payments more than 3 times the typical (median) amount for a shop that appears at least 3 times, and payments with the same shop, amount and day.

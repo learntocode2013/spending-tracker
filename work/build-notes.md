@@ -97,3 +97,26 @@ _The Builder writes here after each task._
 - **Unsure about:**
   - The chart uses `altair`. It is already installed because Streamlit needs it, so nothing was installed. Like `pandas`, it is not listed by itself in `pyproject.toml`.
   - A category with no payments in the file is not shown in the chart.
+
+## Task 6: Flag large purchases and new subscriptions (try 1)
+
+- **Files changed:** `app.py`
+- **What changed and why:**
+  - Added the two rules from `SPEC.md` near the top of the file: the $200 limit and the list of known subscriptions.
+  - Added `find_reasons`. It checks one payment and returns a list of reasons. An empty list means the payment is normal.
+  - Added `show_unusual_charges`. It shows an "Unusual charges" part between the chart and the payment list. Each flagged payment has one box with its date, description, amount and every reason, so a payment that breaks two rules appears once.
+  - If nothing is flagged, the page says "Nothing unusual was found in this file."
+  - The sample button and uploaded files use the same functions.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py`, open the page and click "Try the sample data". You should see two unusual charges: TechWorld Electronics $489.00 (large purchase) and StreamMax Premium $19.99 (new subscription).
+  2. Upload `data/sample_statement.csv`. You should see the same two.
+  3. Upload a fake file with payments of 200 and 200.01. Only the $200.01 payment should be flagged.
+- **What I checked:**
+  - The app starts and answers without errors, and all 36 existing tests pass.
+  - With Streamlit's test tool, the button and the uploaded sample file both flagged only the two charges above. Rent was not flagged.
+  - In a fake file, $200.00 and a $900 "Car rent" were not flagged, but $200.01 was. A "STREAMMAX" payment of $1,250.00 appeared once with both reasons. A $250 "netflix gift" was flagged only as large.
+  - A fake file with one normal payment showed the "Nothing unusual" message.
+  - I looked at a picture of the page in Chrome at a narrow size (500 wide), with the sample button counted as already pressed. The wide picture was taken before the page loaded, so I did not see the wide page.
+- **Unsure about:**
+  - With today's shop lists, only StreamMax can be flagged as a new subscription. Any other new service, such as "Hulu", goes in Other, so it is not flagged. This follows `SPEC.md`.
+  - The app does not check if a subscription is really new to the user. Every StreamMax payment in a file is flagged.

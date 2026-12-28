@@ -1,64 +1,71 @@
 # Test report
 
-## Task 5: Chart by category (try 1)
+## Task 6: Flag large purchases and new subscriptions (try 1)
 
 **Verdict: pass**
 
 ## Done means
 
-I checked the page in two ways: with Streamlit's test tool, and in Chrome without a window, where I looked at pictures of the drawn chart.
+I checked the page in two ways: with Streamlit's test tool, and in Chrome without a window, where I looked at pictures of the page.
 
 | Done means | Result | How I checked it |
 |---|---|---|
-| With the sample data, the chart shows Rent $650.00, Shopping $580.15, Food $455.61, Transport $150.76, Other $49.20, Subscriptions $47.96, in this order | pass | The tests check the amounts and the order setting of the chart. In Chrome, the bars were drawn in this order from top to bottom, with these amounts next to them. I also added up the sample file without the app and got the same amounts. |
-| The chart shows amounts in dollars ($) | pass | In Chrome, the amounts next to the bars and on the scale all had a dollar sign. |
-| The chart works for both the sample button and an uploaded file | pass | In Chrome, the button and the uploaded sample file showed the same chart. A different fake file showed its own chart. |
+| TechWorld Electronics, $489.00, is flagged as a large purchase | pass | With the sample button and the uploaded sample file, its box says "Large purchase: this is over $200." |
+| StreamMax Premium, $19.99, is flagged as a new subscription | pass | With the button and the upload, its box says "New subscription: not one of the usual ones (Netflix, Spotify, Cloud Storage Plus)." |
+| These two rules flag nothing else in the sample data. Rent ($650.00) is not flagged | pass | The page shows only those two boxes. Rent, Bolt ride $63.80 and Wolt $21.40 are not flagged. The last two belong to task 7. |
+| In a fake test file, $200.00 is not flagged, and $200.01 is | pass | I uploaded a fake file with both amounts. Only $200.01 was flagged, as a large purchase. |
 
-## The different fake file
+## The user's decisions
 
-I made a statement with 10 payments and added up the answers by hand. Its order is different from the sample, the alphabet and the order in the file.
+| Decision | Result | How I checked it |
+|---|---|---|
+| A payment that breaks two rules is shown once, with both reasons | pass | A fake StreamMax Premium payment of $250.00 had one box with both reasons. |
+| Shop names are whole words, and capital letters do not matter | pass | "card 12 STREAMMAX basic" was flagged as a new subscription. "StreamMaxi" was not. "SPOTIFY" and "netflix gift" counted as known subscriptions. |
+| Rent is never flagged as a large purchase, even "Car rent" | pass | "April RENT" $1,200.00 and "Car rent" $900.00 were not flagged. "Parents gift" $300.00 was flagged, because "Parents" is not the word "rent". |
 
-The chart showed what I expected: Shopping $1,234.56, Subscriptions $200.30, Transport $150.50, Food $75.00, Other $60.10, Rent $55.05. The total was $1,775.51. So the answers are not written into the code.
+## The fake files
 
-## Tasks 1 to 4 still work
-
-All their 30 tests pass.
+- **12 payments:** by hand, I expected 6 flagged charges and a total of $4,663.48. The page showed exactly those 6, each with the right reason, and that total. So the answers are not written into the code.
+- **4 normal payments:** nothing was flagged, and the page said "Nothing unusual was found in this file."
 
 ## Tests
 
 Command: `uv run python -m unittest discover -s tests -v`
 
-Result: 36 tests ran, 36 passed.
+Result: 42 tests ran, 42 passed. Tasks 1 to 5 still work.
 - `tests/test_task1_sample_data.py`: 4 passed
 - `tests/test_task2_upload.py`: 7 passed
 - `tests/test_task3_wrong_file.py`: 12 passed
 - `tests/test_task4_categories.py`: 7 passed
-- `tests/test_task5_chart.py`: 6 passed (new)
+- `tests/test_task5_chart.py`: 6 passed
+- `tests/test_task6_unusual.py`: 6 passed (new)
 
-I also checked that the new tests can fail. I used five temporary copies outside the project: the app from before this task, one sorted by the alphabet, one with the smallest first, one with the sample's order written into the code, and one without dollar signs. Some tests failed for each copy, as they should.
+I also checked the new tests on temporary copies of the app, outside the project:
+- Eight copies with a mistake, such as flagging rent or swapping the two reasons, all failed, as they should.
+- One copy that also flagged Bolt and Wolt, like task 7 will, still passed. So task 7 can add its flags without breaking these tests.
 
 ## Steps from the build notes
 
-1. **Click the sample button:** done in Chrome, on a wide and a narrow screen. The amounts and order were correct on both.
-2. **Upload the sample file:** done in Chrome. It showed the same chart.
-3. **Upload a different fake file:** done in Chrome. The bars, amounts and order followed that file.
+1. **Click the sample button:** done in Chrome, on a wide screen (1440) and a narrow one (420). Both showed the two charges, and the text fitted in the boxes.
+2. **Upload the sample file:** done in Chrome. It showed the same two charges.
+3. **Upload a fake file with 200 and 200.01:** done in Chrome, as part of the 12-payment file. Only $200.01 was flagged.
 
 I stopped the app and the Chrome I started.
 
 ## Not checked
 
-- The small box that should appear when you point at a bar. No Done means asks for it.
 - Other browsers, such as Safari and Firefox.
 - Switching between an uploaded file and the sample button was checked with the test tool, not in Chrome.
 
 ## Notes, not failures
 
-No Done means, `SPEC.md` rule or decision covers these.
+No Done means, `SPEC.md` rule or decision clearly covers these.
 
-1. A category with no payments in the file is not shown in the chart.
-2. In the payment list, an amount over $1,000 has no comma ($1234.56), but the chart and the total do ($1,234.56). The list was already like this before this task.
-3. The name of the first bar is drawn a few pixels lower than its bar. It is still easy to read.
+1. An amount with more than two decimals, such as 200.004, is flagged as over $200 but shown as $200.00. Real statements rarely have such amounts.
+2. A description that names both a known and a new subscription, such as "Netflix StreamMax", is not flagged.
+3. "StreamMax rent" is in Rent, so it is not flagged as a new subscription either.
+4. A flagged payment with an empty description shows only its date and amount.
 
 ## Summary
 
-**pass**: every Done means is met, both in the tests and in the drawn page. Tasks 1 to 4 still work, and all 36 tests pass.
+**pass**: every Done means and decision for this task is met, in the tests and on the page in Chrome. Tasks 1 to 5 still work, and all 42 tests pass.

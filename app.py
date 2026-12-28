@@ -25,6 +25,10 @@ CATEGORIES = {
     "Subscriptions": ["Netflix", "Spotify", "Cloud Storage Plus", "StreamMax"],
 }
 
+# Rules for unusual charges, from SPEC.md.
+LARGE_PURCHASE = 200  # dollars; only payments over this are flagged
+KNOWN_SUBSCRIPTIONS = ["Netflix", "Spotify", "Cloud Storage Plus"]
+
 
 class WrongFile(Exception):
     """The file cannot be used. The text inside says why, in simple words."""
@@ -146,6 +150,41 @@ def find_category(description):
     return "Other"
 
 
+def find_reasons(payment):
+    """Return a list of reasons why this payment is unusual. Empty means it is normal."""
+    reasons = []
+
+    if payment["amount"] > LARGE_PURCHASE and payment["category"] != "Rent":
+        reasons.append(f"Large purchase: this is over ${LARGE_PURCHASE}.")
+
+    is_known = any(has_shop_name(payment["description"], shop) for shop in KNOWN_SUBSCRIPTIONS)
+    if payment["category"] == "Subscriptions" and not is_known:
+        known = ", ".join(KNOWN_SUBSCRIPTIONS)
+        reasons.append(f"New subscription: not one of the usual ones ({known}).")
+
+    return reasons
+
+
+def show_unusual_charges(payments):
+    """Show each unusual charge once, with every reason it was flagged."""
+    unusual = []
+    for payment in payments.to_dict("records"):
+        reasons = find_reasons(payment)
+        if reasons:
+            unusual.append((payment, reasons))
+
+    st.subheader(f"Unusual charges ({len(unusual)})")
+    if not unusual:
+        st.write("Nothing unusual was found in this file.")
+
+    for payment, reasons in unusual:
+        with st.container(border=True):
+            # st.text shows the text exactly as it is in the file, even symbols like * or $.
+            st.text(f"{payment['date']}   {payment['description']}   ${payment['amount']:,.2f}")
+            for reason in reasons:
+                st.text(reason)
+
+
 def show_category_chart(payments):
     """Show a bar for each category with its total, the biggest first."""
     totals = payments.groupby("category", as_index=False)["amount"].sum()
@@ -171,12 +210,14 @@ def show_category_chart(payments):
 
 
 def show_payments(payments):
-    """Show the total, the chart, and a list of all payments with categories."""
+    """Show the total, the chart, the unusual charges, and a list of all payments."""
     payments = payments.assign(category=payments["description"].map(find_category))
 
     st.metric("Total spent", f"${payments['amount'].sum():,.2f}")
 
     show_category_chart(payments)
+
+    show_unusual_charges(payments)
 
     st.subheader(f"All payments ({len(payments)})")
     st.dataframe(
