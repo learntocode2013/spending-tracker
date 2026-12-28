@@ -86,3 +86,14 @@ Always ask me before:
 - installing a package or tool
 
 Never use real bank data. If a task seems to need it, stop and ask me.
+
+## 6. The loop
+
+1. The loop works on one task at a time, starting with the current task in `work/status.md`.
+2. The builder subagent builds the task and writes `work/build-notes.md`.
+3. The tester subagent checks it and writes `work/test-report.md` with one verdict: pass, revise, or escalate.
+4. If the verdict is revise and Tries used is less than 3, add 1 to Tries used and send the task back to the builder with the test report.
+5. If the verdict is pass, stop and ask me to approve. Never commit without my yes.
+6. If the verdict is escalate, or Tries used reaches 3, stop and explain the problem to me in simple words.
+7. After every step, update `work/status.md` with the current task, tries used, last verdict, and next owner.
+8. Never skip the tester, and never change `TEAM.md`, `SPEC.md`, or the files in `.claude/agents/` while the loop is running.
