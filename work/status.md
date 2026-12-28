@@ -4,7 +4,8 @@
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
 ## Now
-- **Current task:** None. All 7 tasks are done.
+- **Current task:** None. All 7 tasks are done, and the app is online.
+- **Live app:** https://spending-tracker-ma.streamlit.app/
 - **Tries used:** 0 out of 3
 - **Last verdict:** Pass (task 7)
 - **Next owner:** Me (decide what comes next)
@@ -32,12 +33,13 @@ _Every step of the loop adds one short line at the end: the task, which agent wo
 - Task 7: Builder built it, ready for testing.
 - Task 7: Tester checked it, verdict pass, 0 out of 3 tries used.
 - Task 7: I gave my OK. Team lead marked it done and committed it. All tasks are done.
+- Online: I put the app online. Team lead checked the live page in Chrome with fake data, and everything tested worked.
 
 ## Waiting for my approval
 Nothing right now
 
 ## Open questions
-1. Is putting the app online part of version 1? Suggested: do it as a separate step after all tasks pass, with my OK.
+None right now
 
 ## My decisions
 - 2026-12-28: I approved the plan in work/tasks.md (7 tasks).
@@ -55,3 +57,4 @@ Nothing right now
 - 2026-12-28: Keep the rent rule as it is. Any description with the word "rent" counts as Rent, even "Car rent", so it is never flagged as a large purchase.
 - 2026-12-28: Task 6 passed the Tester on the first check, and I gave my OK.
 - 2026-12-28: Task 7 passed the Tester on the first check, and I gave my OK.
+- 2026-12-28: I put the app online myself, as a separate step after all 7 tasks passed.
