@@ -9,6 +9,12 @@ Task 3: Clear message for a wrong file (not started yet)
 ## Tries used (out of 3)
 0 out of 3
 
+## Last verdict
+None yet
+
+## Next owner
+Builder
+
 ## Waiting for my approval
 Nothing right now
 

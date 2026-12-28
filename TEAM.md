@@ -70,7 +70,7 @@ The team lead updates `work/status.md` after every step.
 
 - No code is committed without a **pass** from the Tester and my OK.
 - The Tester never edits the app's code.
-- A task gets at most 3 tries. Each Tester check counts as one. After the 3rd failure, escalate to me.
+- A task gets at most 3 tries. Only a failed check counts as a try. After the 3rd failed check, stop and ask me.
 - After I decide, a stuck task gets 3 new tries, **only once**. If it gets stuck again, I drop it or have the Planner rewrite it.
 - Never use "keep improving" as a goal. Every task has a clear Done means.
 
@@ -92,7 +92,7 @@ Never use real bank data. If a task seems to need it, stop and ask me.
 1. The loop works on one task at a time, starting with the current task in `work/status.md`.
 2. The builder subagent builds the task and writes `work/build-notes.md`.
 3. The tester subagent checks it and writes `work/test-report.md` with one verdict: pass, revise, or escalate.
-4. If the verdict is revise and Tries used is less than 3, add 1 to Tries used and send the task back to the builder with the test report.
+4. If the verdict is revise, add 1 to Tries used. If Tries used is still less than 3, send the task back to the builder with the test report.
 5. If the verdict is pass, stop and ask me to approve. Never commit without my yes.
 6. If the verdict is escalate, or Tries used reaches 3, stop and explain the problem to me in simple words.
 7. After every step, update `work/status.md` with the current task, tries used, last verdict, and next owner.
