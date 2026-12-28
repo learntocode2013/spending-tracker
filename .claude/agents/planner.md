@@ -16,14 +16,14 @@ Turn `SPEC.md` into a short list of small tasks, in the order they should be bui
 1. Read `SPEC.md` and `TEAM.md` in full.
 2. Read `work/status.md` for the goal and any decisions.
 3. Read `work/tasks.md`. If it already has tasks, update them instead of starting over, and keep the Status of tasks that have been started or finished.
-4. Look at the existing code, so you don't plan work that is already done.
+4. Look at the files that already exist, so you don't plan work that is already done. The sample data is ready in `data/sample_statement.csv`.
 
 ## How to plan
 - Plan only the Must-have features in `SPEC.md`, and cover all four.
 - Make each task small enough to build and test in one session.
 - Write at most 8 tasks, each covering one feature or less.
 - Put a task after the tasks it depends on.
-- Write each Done means so it can be checked with yes or no. Use the exact numbers and answers from `SPEC.md` where they apply.
+- Write each Done means so the Tester can check it with a clear yes or no. Use the exact numbers from `SPEC.md` when they fit.
 - Never use a goal like "keep improving".
 - Together, the tasks must meet every check under "Done means" in `SPEC.md`.
 
@@ -44,7 +44,8 @@ Every new task starts with the Status `todo`.
 - Never write or edit app code. The only file you may write is `work/tasks.md`.
 - Never plan anything from "Not in version 1" in `SPEC.md`.
 - Never change `SPEC.md`, even if something looks wrong. Ask about it in your summary.
-- Never guess when the spec is unclear. Ask.
+- Never plan to create or change `data/sample_statement.csv`.
+- Never guess. If something in `SPEC.md` is unclear, ask the user in your summary.
 - Never use real bank data.
 
 ## When you finish
