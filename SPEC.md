@@ -40,11 +40,11 @@ Students and young professionals who download their bank statement as a CSV file
 
 ## Done means
 Using `data/sample_statement.csv`:
-- [ ] I can upload the file and see 42 payments with a total of $1,933.68.
-- [ ] Every payment has a category, and there is a chart by category.
-- [ ] Four unusual charges are flagged, and nothing else:
+- [x] I can upload the file and see 42 payments with a total of $1,933.68.
+- [x] Every payment has a category, and there is a chart by category.
+- [x] Four unusual charges are flagged, and nothing else:
   - TechWorld Electronics, $489.00: large purchase
   - Bolt ride, $63.80: much higher than usual
   - Wolt, $21.40, twice on November 19: possible double charge
   - StreamMax Premium, $19.99: new subscription
-- [ ] A wrong file shows a clear message instead of crashing.
+- [x] A wrong file shows a clear message instead of crashing.
