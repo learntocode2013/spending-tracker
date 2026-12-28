@@ -3,17 +3,16 @@
 ## Goal
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
-## Current task
-Task 3: Clear message for a wrong file (not started yet)
+## Now
+- **Current task:** Task 3: Clear message for a wrong file (not started yet)
+- **Tries used:** 0 out of 3
+- **Last verdict:** None yet
+- **Next owner:** Builder
 
-## Tries used (out of 3)
-0 out of 3
+## History
+_Every step of the loop adds one short line at the end: the task, which agent worked, and what happened._
 
-## Last verdict
-None yet
-
-## Next owner
-Builder
+- No steps yet. The loop has not started.
 
 ## Waiting for my approval
 Nothing right now
