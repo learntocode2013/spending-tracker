@@ -4,13 +4,13 @@
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
 ## Current task
-None. The plan is written, and building has not started.
+Task 1: Show the sample data (not started yet)
 
 ## Tries used (out of 3)
-0
+0 out of 3
 
 ## Waiting for my approval
-The task list in work/tasks.md (7 tasks)
+Nothing right now
 
 ## Open questions
 1. What should the app do with negative amounts, such as refunds? Suggested: treat the file as wrong and show a clear message.
@@ -20,4 +20,4 @@ The task list in work/tasks.md (7 tasks)
 5. Is putting the app online part of version 1? Suggested: do it as a separate step after all tasks pass, with my OK.
 
 ## My decisions
-None yet
+- 2026-12-28: I approved the plan in work/tasks.md (7 tasks).
