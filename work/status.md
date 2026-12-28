@@ -22,3 +22,4 @@ Nothing right now
 ## My decisions
 - 2026-12-28: I approved the plan in work/tasks.md (7 tasks).
 - 2026-12-28: I checked task 1 myself, and it meets its Done means. It was committed without a Tester pass, because the Tester does not exist yet.
+- 2026-12-28: After each Tester pass, the team lead waits for my OK before marking a task done and committing it.

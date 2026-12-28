@@ -4,19 +4,19 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 
 **The graph:**
 - Me → Team lead → Planner → **I approve the tasks** → Builder → Tester
-- Tester → **pass** → Commit → next task (Team lead), or all tasks done (Me)
+- Tester → **pass** → **I give my OK** → Commit → next task (Team lead), or all tasks done (Me)
 - Tester → **revise** → Builder
 - Tester → **escalate** → Me → Team lead
 
 ## 1. Contracts
 
 ### Team lead
-- **Purpose:** Hand out tasks, count tries, and commit passed work.
+- **Purpose:** Hand out tasks, count tries, and commit work that passed and has my OK.
 - **Input:** `SPEC.md` and the four files in `work`.
-- **Output:** An up-to-date `work/status.md`, and one commit per passed task.
-- **Allowed:** Read all files, write `work/status.md`, set a passed task to "done" in `work/tasks.md`, and commit on this computer.
+- **Output:** An up-to-date `work/status.md`, and one commit per task that passed and has my OK.
+- **Allowed:** Read all files, write `work/status.md`, and, after a pass and my OK, set the task to "done" in `work/tasks.md` and commit on this computer.
 - **Never:** Write app code or tests, change the Tester's answer, or skip a human gate.
-- **Done means:** Every task is passed and committed, or dropped by me, and I have seen the result.
+- **Done means:** Every task has passed, has my OK and is committed, or was dropped by me, and I have seen the result.
 - **Limit:** One task in progress at a time.
 
 ### Planner
@@ -59,7 +59,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 2. I approve `work/tasks.md`, or send it back to the Planner.
 3. The team lead gives **one** task to the Builder, then sends the finished task to the Tester.
 4. The Tester answers:
-   - **Pass:** the team lead sets the task to "done", commits, and moves to the next task.
+   - **Pass:** the team lead shows me the result and waits for my OK. Then it sets the task to "done", commits, and moves to the next task. If I say no, the task goes back to the Builder with my reason, and this counts as a failed try.
    - **Revise:** back to the Builder with the reason.
    - **Escalate:** stop and ask me. My answer goes in `work/status.md` before work continues.
 5. After the last task, the team lead shows me the result.
@@ -68,7 +68,7 @@ The team lead updates `work/status.md` after every step.
 
 ## 4. Fixed rules
 
-- No code is committed without a **pass** from the Tester.
+- No code is committed without a **pass** from the Tester and my OK.
 - The Tester never edits the app's code.
 - A task gets at most 3 tries. Each Tester check counts as one. After the 3rd failure, escalate to me.
 - After I decide, a stuck task gets 3 new tries, **only once**. If it gets stuck again, I drop it or have the Planner rewrite it.
@@ -78,6 +78,7 @@ The team lead updates `work/status.md` after every step.
 
 Always ask me before:
 - starting to build, or changing the approved task list
+- marking a task as done and committing it, after the Tester's pass
 - making anything public, including uploading to GitHub
 - spending money
 - deleting data or files
