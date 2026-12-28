@@ -4,7 +4,9 @@ import io
 import math
 import re
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
+from statistics import median
 
 import altair as alt
 import pandas as pd
@@ -28,6 +30,8 @@ CATEGORIES = {
 # Rules for unusual charges, from SPEC.md.
 LARGE_PURCHASE = 200  # dollars; only payments over this are flagged
 KNOWN_SUBSCRIPTIONS = ["Netflix", "Spotify", "Cloud Storage Plus"]
+MUCH_HIGHER = 3  # times the typical amount; only payments over this are flagged
+ENOUGH_PAYMENTS = 3  # a shop needs this many payments before we know what is typical
 
 
 class WrongFile(Exception):
@@ -150,12 +154,45 @@ def find_category(description):
     return "Other"
 
 
-def find_reasons(payment):
-    """Return a list of reasons why this payment is unusual. Empty means it is normal."""
+def find_shop(description):
+    """Return the shop's name from CATEGORIES, or the full description for other shops."""
+    for shops in CATEGORIES.values():
+        for shop in shops:
+            if has_shop_name(description, shop):
+                return shop
+    return description
+
+
+def exact(amount):
+    """Turn an amount into an exact decimal number, so 3 x $5.10 is $15.30 and not a bit more."""
+    return Decimal(str(amount))
+
+
+def find_reasons(payment, shop_amounts, times):
+    """Return a list of reasons why this payment is unusual. Empty means it is normal.
+
+    shop_amounts: the amounts of all payments at the same shop.
+    times: how often this shop charged this amount on this day.
+    """
     reasons = []
 
     if payment["amount"] > LARGE_PURCHASE and payment["category"] != "Rent":
         reasons.append(f"Large purchase: this is over ${LARGE_PURCHASE}.")
+
+    # The median is the middle amount when all amounts are sorted.
+    typical = median(shop_amounts)
+    if len(shop_amounts) >= ENOUGH_PAYMENTS and exact(payment["amount"]) > MUCH_HIGHER * typical:
+        reasons.append(
+            f"Much higher than usual: this is more than {MUCH_HIGHER} times "
+            f"the typical ${typical:,.2f} at this shop."
+        )
+
+    if times > 1:
+        how_often = "twice" if times == 2 else f"{times} times"
+        reasons.append(
+            f"Possible double charge: this shop charged ${payment['amount']:,.2f} "
+            f"{how_often} on this day."
+        )
 
     is_known = any(has_shop_name(payment["description"], shop) for shop in KNOWN_SUBSCRIPTIONS)
     if payment["category"] == "Subscriptions" and not is_known:
@@ -167,20 +204,32 @@ def find_reasons(payment):
 
 def show_unusual_charges(payments):
     """Show each unusual charge once, with every reason it was flagged."""
+    payments = payments.assign(shop=payments["description"].map(find_shop))
+
+    # Collect the amounts of each shop, to find out what is typical there.
+    amounts = {}
+    for shop, amount in zip(payments["shop"], payments["amount"]):
+        amounts.setdefault(shop, []).append(exact(amount))
+
     unusual = []
-    for payment in payments.to_dict("records"):
-        reasons = find_reasons(payment)
+    # Payments with the same day, shop and amount form one group, so a double charge
+    # is shown once. Most groups have only one payment.
+    for (_, shop, _), group in payments.groupby(["date", "shop", "amount"], sort=False):
+        payment = group.iloc[0].to_dict()
+        reasons = find_reasons(payment, amounts[shop], times=len(group))
         if reasons:
-            unusual.append((payment, reasons))
+            # The same shop can be written in different ways. Show each way once.
+            name = " / ".join(group["description"].unique())
+            unusual.append((payment, name, reasons))
 
     st.subheader(f"Unusual charges ({len(unusual)})")
     if not unusual:
         st.write("Nothing unusual was found in this file.")
 
-    for payment, reasons in unusual:
+    for payment, name, reasons in unusual:
         with st.container(border=True):
             # st.text shows the text exactly as it is in the file, even symbols like * or $.
-            st.text(f"{payment['date']}   {payment['description']}   ${payment['amount']:,.2f}")
+            st.text(f"{payment['date']}   {name}   ${payment['amount']:,.2f}")
             for reason in reasons:
                 st.text(reason)
 

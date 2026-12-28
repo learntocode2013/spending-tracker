@@ -120,3 +120,28 @@ _The Builder writes here after each task._
 - **Unsure about:**
   - With today's shop lists, only StreamMax can be flagged as a new subscription. Any other new service, such as "Hulu", goes in Other, so it is not flagged. This follows `SPEC.md`.
   - The app does not check if a subscription is really new to the user. Every StreamMax payment in a file is flagged.
+
+## Task 7: Flag much higher charges and double charges (try 1)
+
+- **Files changed:** `app.py`
+- **What changed and why:**
+  - Added the limits for the "much higher" rule near the top of the file: more than 3 times the typical amount, and at least 3 payments at the shop.
+  - Added `find_shop`. It returns the shop's name from `SPEC.md`, or the full description for other shops, as the user decided.
+  - Added the two new rules to `find_reasons`. The amounts are compared as exact decimal numbers (the small helper `exact`), so tiny rounding errors cannot flag a payment of exactly 3 times the typical amount.
+  - `show_unusual_charges` now groups payments with the same day, shop and amount. Each group gets one box with every reason, and the reason says "twice", "3 times" and so on. If the group is also large, much higher or a new subscription, those reasons are in the same box.
+  - If the payments in a double charge are written differently, such as "WOLT 1" and "card wolt", the box shows both names with a "/" between them.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py`, open the page and click "Try the sample data". You should see "Unusual charges (4)": Wolt $21.40 (twice on this day), TechWorld Electronics $489.00, Bolt ride $63.80 and StreamMax Premium $19.99.
+  2. Upload `data/sample_statement.csv`. You should see the same four.
+  3. Upload a fake file with payments of 10, 10 and 30.01 at one shop on different days. Only the $30.01 should be flagged. Change it to 30.00, and nothing should be flagged.
+- **What I checked:**
+  - The app starts and answers without errors, and all 42 existing tests pass.
+  - With Streamlit's test tool, I tried fake files for each "Done means" point, and each gave the right result. I also tried 399 made-up shops, each with one payment of exactly 3 times its usual price. None was flagged.
+  - Two $300.00 payments at Lidl on one day, after five of $10.00, appeared as one box with three reasons.
+  - In a real browser (Chrome, without a window), I clicked the sample button, and in separate visits uploaded the sample file and a wrong file.
+  - Every point under "Done means" in `SPEC.md` was met: 42 payments and $1,933.68, a category for every payment, the chart, exactly the four unusual charges, and a clear message for a wrong file.
+- **Unsure about:**
+  - For shops not in `SPEC.md`, the full descriptions must be exactly the same, including capital letters. So "Gym" and "GYM" count as two shops. The decision does not say if capital letters matter here.
+  - All descriptions with the word "rent" count as one shop, so "Car rent" and "May rent" are compared with each other. `SPEC.md` excludes rent only from the large purchase rule, so the two new rules can flag rent.
+  - The typical amount is worked out from all payments at the shop, including the one being checked. This follows the $10.00, $10.00, $30.01 example.
+  - Two real purchases of the same price on one day, such as two bus tickets, are also flagged. That is why the page says "possible".

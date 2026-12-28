@@ -73,4 +73,4 @@
      - The sample data shows exactly four unusual charges, each with a short reason: TechWorld Electronics, Bolt ride, Wolt and StreamMax Premium.
      - Every check under "Done means" in `SPEC.md` passes on the finished page.
    - **Depends on:** 3, 5, 6
-   - **Status:** todo
+   - **Status:** done
