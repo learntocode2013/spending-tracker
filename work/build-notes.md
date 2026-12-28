@@ -34,3 +34,26 @@ _The Builder writes here after each task._
 - **Unsure about:**
   - A wrong file can still show a code error on the page. That is task 3, so I did not build it here.
   - If a file is uploaded and the sample button is clicked, the page does not say which of the two it is showing. To go back to the uploaded file, upload it again.
+
+## Task 3: Clear message for a wrong file (try 1)
+
+- **Files changed:** `app.py`
+- **What changed and why:**
+  - Added `read_statement`. It reads an uploaded file line by line and checks it. Two small helpers, `read_date` and `read_amount`, check one value each.
+  - If something is wrong, the page shows a red message starting with "This file cannot be used." and then the reason. No total or list is shown for that file.
+  - Problems it explains: a missing or repeated column, an empty file, column names but no payments, a missing amount or one that is not a number, a file that is not a CSV text file, a line with too many or too few values, and a misplaced quote mark.
+  - From the user's decisions: a negative amount, a missing date, or a date that is not real also makes the file wrong.
+  - Where it helps, the message gives the line number. Only the first problem in the file is shown.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py` and open the page.
+  2. Upload a fake file with the word `abc` as an amount. You should see a message with the line number.
+  3. Do the same with an empty file, or a picture renamed to `.csv`. Each should show its own message.
+  4. Upload `data/sample_statement.csv`. You should see 42 payments and a total of $1,933.68.
+- **What I checked:**
+  - The app starts and answers without errors, and all 11 existing tests pass.
+  - With Streamlit's test tool, I uploaded 23 wrong fake files, including every kind listed in the task. Each showed one message and no code error. After each one, the sample file still gave 42 payments and $1,933.68.
+  - Six unusual but usable files were accepted, such as one with blank lines and one with a comma inside quote marks. I did not look at the page in a real browser.
+- **Unsure about:**
+  - Dates must be year-month-day, like 2026-11-30. A date like 30/11/2026 is refused, because `SPEC.md` allows only one layout.
+  - Extra columns are now ignored. Before, they were shown in the list.
+  - A payment with an empty description, or an amount of 0, is accepted. No decision covers these.

@@ -4,15 +4,18 @@
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
 ## Now
-- **Current task:** Task 3: Clear message for a wrong file (not started yet)
+- **Current task:** Task 4: Sort payments into categories (not started yet)
 - **Tries used:** 0 out of 3
 - **Last verdict:** None yet
-- **Next owner:** Builder
+- **Next owner:** Me (answer open question 1), then Builder
 
 ## History
 _Every step of the loop adds one short line at the end: the task, which agent worked, and what happened._
 
-- No steps yet. The loop has not started.
+- Task 3: Team lead started the loop and gave the task to the Builder.
+- Task 3: Builder built it, ready for testing.
+- Task 3: Tester checked it, verdict pass, 0 out of 3 tries used.
+- Task 3: I gave my OK. Team lead marked it done and committed it.
 
 ## Waiting for my approval
 Nothing right now
@@ -29,3 +32,4 @@ Nothing right now
 - 2026-12-28: Task 2 passed the Tester on try 1, and I gave my OK.
 - 2026-12-28: If a file has a negative amount, such as a refund, treat the file as wrong and show a clear message.
 - 2026-12-28: If a date is missing or is not a real date, treat the file as wrong and show a clear message.
+- 2026-12-28: Task 3 passed the Tester on the first check, and I gave my OK.

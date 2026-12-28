@@ -1,4 +1,8 @@
 # This file is the page you see in the browser.
+import csv
+import io
+import math
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -6,6 +10,112 @@ import streamlit as st
 
 # The fake sample file, found next to this file in the data folder.
 SAMPLE_FILE = Path(__file__).parent / "data" / "sample_statement.csv"
+
+# The columns every file must have.
+COLUMNS = ["date", "description", "amount"]
+
+
+class WrongFile(Exception):
+    """The file cannot be used. The text inside says why, in simple words."""
+
+
+def read_date(text, line):
+    """Check that the text is a real date, and return it like 2026-11-30."""
+    if not text.strip():
+        raise WrongFile(f"The date is missing on line {line}.")
+    try:
+        return datetime.strptime(text.strip(), "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        raise WrongFile(
+            f"The date on line {line} is not a real date in the form "
+            "year-month-day, like 2026-11-30."
+        )
+
+
+def read_amount(text, line):
+    """Turn the text into a number. It must not be below zero."""
+    if not text.strip():
+        raise WrongFile(f"The amount is missing on line {line}.")
+    try:
+        amount = float(text)
+    except ValueError:
+        amount = math.nan
+    # Python also accepts the words "nan" and "inf" as numbers. We do not.
+    if not math.isfinite(amount):
+        raise WrongFile(
+            f"The amount on line {line} is not a number. "
+            "Use only digits and a dot, like 12.50."
+        )
+    if amount < 0:
+        raise WrongFile(
+            f"The amount on line {line} is negative. "
+            "This app only works with payments, not refunds or money coming in."
+        )
+    return amount
+
+
+def read_statement(content):
+    """Turn an uploaded file into a table of payments, or raise WrongFile."""
+    try:
+        text = content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = "\0"
+    # Text files never contain this character, but pictures and other files do.
+    if "\0" in text:
+        raise WrongFile(
+            "This file is not a CSV text file. It may be a picture or another kind of "
+            "file. If it comes from a spreadsheet, save it again as \"CSV UTF-8\"."
+        )
+    if not text.strip():
+        raise WrongFile("This file is empty.")
+
+    reader = csv.reader(io.StringIO(text, newline=""), strict=True)
+    header = None
+    payments = []
+    try:
+        for row in reader:
+            line = reader.line_num
+            # Skip blank lines.
+            if not row or (len(row) == 1 and not row[0].strip()):
+                continue
+
+            # The first line with text must hold the column names.
+            if header is None:
+                header = row
+                missing = [name for name in COLUMNS if name not in header]
+                if missing:
+                    raise WrongFile(
+                        f"Missing column: {', '.join(missing)}. The first line of the file "
+                        "must be: date,description,amount (small letters, no spaces)."
+                    )
+                for name in COLUMNS:
+                    if header.count(name) > 1:
+                        raise WrongFile(f"The column {name} is in the file more than once.")
+                continue
+
+            if len(row) != len(header):
+                raise WrongFile(
+                    f"Line {line} does not match the column names. It has {len(row)} "
+                    f"value(s), but there should be {len(header)}. "
+                    "Check for a missing or extra comma."
+                )
+            values = dict(zip(header, row))
+            payments.append(
+                {
+                    "date": read_date(values["date"], line),
+                    "description": values["description"],
+                    "amount": read_amount(values["amount"], line),
+                }
+            )
+    except csv.Error:
+        raise WrongFile(
+            f"Line {reader.line_num} could not be read. "
+            "Check for a quote mark (\") that is missing or in the wrong place."
+        )
+
+    if not payments:
+        raise WrongFile("This file has column names, but no payments.")
+    return pd.DataFrame(payments, columns=COLUMNS)
 
 
 def show_payments(payments):
@@ -31,6 +141,9 @@ uploaded_file = st.file_uploader("Upload a CSV file (date,description,amount)", 
 if st.button("Try the sample data"):
     show_payments(pd.read_csv(SAMPLE_FILE))
 elif uploaded_file is not None:
-    # Go back to the start of the file, in case the page has already read it once.
-    uploaded_file.seek(0)
-    show_payments(pd.read_csv(uploaded_file))
+    try:
+        payments = read_statement(uploaded_file.getvalue())
+    except WrongFile as problem:
+        st.error(f"This file cannot be used. {problem}")
+    else:
+        show_payments(payments)

@@ -31,7 +31,7 @@
        - a file that is not really a CSV, such as a picture renamed to `.csv`
      - After a wrong file, uploading `data/sample_statement.csv` still works.
    - **Depends on:** 2
-   - **Status:** todo
+   - **Status:** done
 
 4. **Sort payments into categories**
    - **Goal:** Give each payment one category, using the shop lists in `SPEC.md`, and show it in the payment list.
