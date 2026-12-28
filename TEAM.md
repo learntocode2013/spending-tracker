@@ -10,6 +10,15 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. The rules in `
 
 ## 1. Contracts
 
+### Team lead
+- **Purpose:** Run the workflow: hand out tasks, count tries, and commit passed work.
+- **Input:** My goal and decisions, `SPEC.md`, `work/tasks.md`, `work/build-notes.md` and `work/test-report.md`.
+- **Output:** An up-to-date `work/status.md`, and one commit for each passed task.
+- **Allowed:** Read all files, write `work/status.md`, give work to the other agents, and commit on this computer.
+- **Never:** Write app code, change the Tester's answer, commit app code without a pass, or skip a human gate.
+- **Done means:** Every task is passed and committed, or dropped by me, and I have seen the result.
+- **Limit:** One task in progress at a time. It follows the try limits in section 4.
+
 ### Planner
 - **Purpose:** Turn `SPEC.md` into a short list of small tasks, in order.
 - **Input:** `SPEC.md` and the goal from the team lead.
@@ -26,7 +35,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. The rules in `
 - **Allowed:** Edit the app's code, run the app, and use `data/sample_statement.csv`.
 - **Never:** Commit, start another task, change `SPEC.md` or the sample data, use real bank data, save uploaded files, or install a package without my OK.
 - **Done means:** The app runs without errors, the task's Done means is met, and the notes are written.
-- **Limit:** One task at a time, and 3 tries per task.
+- **Limit:** One task at a time, and the try limits in section 4.
 
 ### Tester
 - **Purpose:** Check each finished task against its Done means and `SPEC.md`.
@@ -62,6 +71,8 @@ The team lead updates `work/status.md` after every step.
 - No code is committed without a **pass** from the Tester.
 - The Tester never edits the app's code.
 - A task gets at most 3 tries. After the 3rd failure, escalate to me.
+- The team lead counts the tries in `work/status.md`. Each time the Tester checks the task counts as one try.
+- After I decide on a stuck task, it gets 3 new tries, **only once**. If it gets stuck again, work on it stops, and I either drop it or ask the Planner to rewrite it.
 - Never use "keep improving" as a goal. Every task has a clear Done means.
 
 ## 5. Human gates

@@ -14,7 +14,7 @@
 - Before starting any task, read SPEC.md. Only build features from the Must-have list. If I ask for something from Not in version 1, remind me.
 
 ## Saving work (Git and GitHub)
-- After finishing each task, make a commit with a short, clear message that says what changed. Upload it to GitHub at the end of each session. Never commit secrets, passwords, or API keys.
+- After finishing each task, make a commit with a short, clear message that says what changed. Commit app code only after a pass from the Tester (see TEAM.md). At the end of each session, ask me before uploading to GitHub. Never commit secrets, passwords, or API keys.
 
 ## Safety rules
 - Never use real personal data, passwords, or API keys in the code. Use fake sample data.
