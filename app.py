@@ -6,6 +6,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -145,11 +146,37 @@ def find_category(description):
     return "Other"
 
 
+def show_category_chart(payments):
+    """Show a bar for each category with its total, the biggest first."""
+    totals = payments.groupby("category", as_index=False)["amount"].sum()
+    totals = totals.sort_values("amount", ascending=False)
+
+    # Charts sort names by the alphabet unless we give the order ourselves.
+    biggest_first = totals["category"].tolist()
+    bars = alt.Chart(totals).encode(
+        x=alt.X("amount:Q", title="Amount spent", axis=alt.Axis(format="$,.2f")),
+        y=alt.Y("category:N", title=None, sort=biggest_first),
+        # The exact amount in dollars, like $650.00.
+        text=alt.Text("amount:Q", format="$,.2f"),
+        tooltip=[
+            alt.Tooltip("category:N", title="Category"),
+            alt.Tooltip("amount:Q", title="Amount spent", format="$,.2f"),
+        ],
+    )
+    # Draw the bars, then write each amount next to its bar.
+    amounts = bars.mark_text(align="left", dx=5, color="gray")
+
+    st.subheader("Spending by category")
+    st.altair_chart(bars.mark_bar() + amounts)
+
+
 def show_payments(payments):
-    """Show the total and a list of all payments, each with its category."""
+    """Show the total, the chart, and a list of all payments with categories."""
     payments = payments.assign(category=payments["description"].map(find_category))
 
     st.metric("Total spent", f"${payments['amount'].sum():,.2f}")
+
+    show_category_chart(payments)
 
     st.subheader(f"All payments ({len(payments)})")
     st.dataframe(

@@ -50,7 +50,7 @@
      - The chart shows amounts in dollars ($).
      - The chart works for both the sample button and an uploaded file.
    - **Depends on:** 2, 4
-   - **Status:** todo
+   - **Status:** done
 
 6. **Flag large purchases and new subscriptions**
    - **Goal:** Add an "Unusual charges" part to the page, with a short reason for each charge. Start with two rules: payments over $200 (except rent), and payments in Subscriptions that are not Netflix, Spotify or Cloud Storage Plus.

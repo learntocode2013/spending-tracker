@@ -76,3 +76,24 @@ _The Builder writes here after each task._
   - If a description names shops from two categories, such as "Bolt gift for Zara", the first category in the `SPEC.md` order is used (here Transport). No decision covers this.
   - Any description with the word "rent" is in Rent, so "Car rent" is too. This follows the whole-word decision. It matters for task 6, because rent is never flagged as a large purchase.
   - A name written differently, such as "H & M" with spaces or "Bean and Leaf Cafe", goes in Other.
+
+## Task 5: Chart by category (try 1)
+
+- **Files changed:** `app.py`
+- **What changed and why:**
+  - Added `show_category_chart`. It adds up the payments in each category and draws one bar per category, between the total and the payment list.
+  - Charts sort names by the alphabet by default. So the code gives the chart the order itself, worked out from the file's own totals, with the biggest first.
+  - The exact amount is written next to each bar, like $650.00. The scale under the chart is in dollars too.
+  - The sample button and uploaded files use the same function, so both show the chart.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py`, open the page and click "Try the sample data". From top to bottom you should see Rent $650.00, Shopping $580.15, Food $455.61, Transport $150.76, Other $49.20, Subscriptions $47.96.
+  2. Upload `data/sample_statement.csv`. You should see the same chart.
+  3. Upload a different fake file. The bars, amounts and order should follow that file.
+- **What I checked:**
+  - The app starts and answers without errors, and all 30 existing tests pass.
+  - I opened the page in a real browser (Chrome, without a window) and looked at pictures of it. The sample button gave the amounts and order above, on a wide and a narrow screen.
+  - In the same browser I uploaded a fake file where Subscriptions was the biggest. The chart showed Subscriptions first. Files with one category, or with only $0.00 payments, also worked.
+  - With Streamlit's test tool, the uploaded sample file gave the same chart data and order as the button.
+- **Unsure about:**
+  - The chart uses `altair`. It is already installed because Streamlit needs it, so nothing was installed. Like `pandas`, it is not listed by itself in `pyproject.toml`.
+  - A category with no payments in the file is not shown in the chart.

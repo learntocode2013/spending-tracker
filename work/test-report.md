@@ -1,63 +1,64 @@
 # Test report
 
-## Task 4: Sort payments into categories (try 1)
+## Task 5: Chart by category (try 1)
 
 **Verdict: pass**
 
 ## Done means
 
-I checked the page with Streamlit's test tool, using both the sample button and an uploaded file.
+I checked the page in two ways: with Streamlit's test tool, and in Chrome without a window, where I looked at pictures of the drawn chart.
 
 | Done means | Result | How I checked it |
 |---|---|---|
-| Every payment in the list has exactly one category | pass | All 42 sample payments had one category, and it was the one I expected from `SPEC.md`. The `category` column is not hidden. |
-| The counts are Food 21, Transport 10, Rent 1, Shopping 4, Subscriptions 4, Other 2 | pass | The button and the uploaded sample file both gave exactly these counts. |
-| "Pharmacy" and "Gym membership" are in Other | pass | Checked by name in the sample list. |
-| "StreamMax Premium" is in Subscriptions, and "Bolt ride" is in Transport | pass | Checked by name in the sample list. |
+| With the sample data, the chart shows Rent $650.00, Shopping $580.15, Food $455.61, Transport $150.76, Other $49.20, Subscriptions $47.96, in this order | pass | The tests check the amounts and the order setting of the chart. In Chrome, the bars were drawn in this order from top to bottom, with these amounts next to them. I also added up the sample file without the app and got the same amounts. |
+| The chart shows amounts in dollars ($) | pass | In Chrome, the amounts next to the bars and on the scale all had a dollar sign. |
+| The chart works for both the sample button and an uploaded file | pass | In Chrome, the button and the uploaded sample file showed the same chart. A different fake file showed its own chart. |
 
-## The user's decision on shop names
+## The different fake file
 
-I uploaded fake statements with all 16 shops in `SPEC.md`, plus Rent.
+I made a statement with 10 payments and added up the answers by hand. Its order is different from the sample, the alphabet and the order in the file.
 
-| Part of the decision | Result | How I checked it |
-|---|---|---|
-| The name can be anywhere in the description | pass | Each name was found with other words or signs around it, such as "Card 123 Lidl City 9" and "PAY*Lidl, (May)". |
-| Only whole words count | pass | With a letter added to the start or end of each name, the payment went in Other. So did "Thunderbolt Cinema", "Parents gift", "Rental car" and "TechWorld" alone. |
-| Capital letters do not matter | pass | Each name worked in all capitals and in all small letters. |
+The chart showed what I expected: Shopping $1,234.56, Subscriptions $200.30, Transport $150.50, Food $75.00, Other $60.10, Rent $55.05. The total was $1,775.51. So the answers are not written into the code.
 
-## Tasks 1, 2 and 3 still work
+## Tasks 1 to 4 still work
 
-All their 23 tests pass.
+All their 30 tests pass.
 
 ## Tests
 
 Command: `uv run python -m unittest discover -s tests -v`
 
-Result: 30 tests ran, 30 passed.
+Result: 36 tests ran, 36 passed.
 - `tests/test_task1_sample_data.py`: 4 passed
 - `tests/test_task2_upload.py`: 7 passed
 - `tests/test_task3_wrong_file.py`: 12 passed
-- `tests/test_task4_categories.py`: 7 passed (new)
+- `tests/test_task4_categories.py`: 7 passed
+- `tests/test_task5_chart.py`: 6 passed (new)
 
-I also checked that the new tests can fail. I used three temporary copies outside the project: the app from before this task, one that also matched parts of words, and one where capital letters mattered. Some tests failed for each copy, as they should.
+I also checked that the new tests can fail. I used five temporary copies outside the project: the app from before this task, one sorted by the alphabet, one with the smallest first, one with the sample's order written into the code, and one without dollar signs. Some tests failed for each copy, as they should.
 
 ## Steps from the build notes
 
-- **Start the app:** it started on a free port, and the page address and health check answered. I then stopped it.
-- **Click the sample button, then upload the sample file:** both worked, using Streamlit's test tool.
+1. **Click the sample button:** done in Chrome, on a wide and a narrow screen. The amounts and order were correct on both.
+2. **Upload the sample file:** done in Chrome. It showed the same chart.
+3. **Upload a different fake file:** done in Chrome. The bars, amounts and order followed that file.
+
+I stopped the app and the Chrome I started.
 
 ## Not checked
 
-- I did not look at the page in a real browser. The clicks and uploads were simulated.
+- The small box that should appear when you point at a bar. No Done means asks for it.
+- Other browsers, such as Safari and Firefox.
+- Switching between an uploaded file and the sample button was checked with the test tool, not in Chrome.
 
 ## Notes, not failures
 
-No Done means, `SPEC.md` rule or decision clearly covers notes 1 and 3. Note 2 follows the decision, but the user may not expect it.
+No Done means, `SPEC.md` rule or decision covers these.
 
-1. **Two shops in one description.** "Bolt gift for Zara" is in Transport, because the app uses the first match in the `SPEC.md` order.
-2. **Any description with the word "rent" is in Rent**, such as "Car rent" and "Rent-a-car". This matters for task 6, because rent is never flagged as a large purchase. A "Car rent" of $500 would not be flagged.
-3. **Names written a little differently are in Other:** "H & M" with spaces, "Bean and Leaf Cafe", "Maxi  Market" with two spaces, "BOLT_RIDE" with an underscore, and "Netflix2".
+1. A category with no payments in the file is not shown in the chart.
+2. In the payment list, an amount over $1,000 has no comma ($1234.56), but the chart and the total do ($1,234.56). The list was already like this before this task.
+3. The name of the first bar is drawn a few pixels lower than its bar. It is still easy to read.
 
 ## Summary
 
-**pass**: every Done means and the user's decision on shop names are met, tasks 1 to 3 still work, and all 30 tests pass.
+**pass**: every Done means is met, both in the tests and in the drawn page. Tasks 1 to 4 still work, and all 36 tests pass.
