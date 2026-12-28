@@ -22,12 +22,13 @@
 
 3. **Clear message for a wrong file**
    - **Goal:** When an uploaded file cannot be used, show a message in simple words that says what is wrong.
-   - **Done means:** Each of these fake files shows a clear message, with no crash and no code error on the page:
-     - a file with a missing column
-     - an empty file
-     - a file with column names but no payments
-     - a file with a word where an amount should be
-     - a file that is not really a CSV, such as a picture renamed to `.csv`
+   - **Done means:**
+     - Each of these fake files shows a message that says what is wrong, with no crash and no code error on the page:
+       - a file with a missing column
+       - an empty file
+       - a file with column names but no payments
+       - a file with a word where an amount should be
+       - a file that is not really a CSV, such as a picture renamed to `.csv`
      - After a wrong file, uploading `data/sample_statement.csv` still works.
    - **Depends on:** 2
    - **Status:** todo
@@ -67,6 +68,8 @@
      - Bolt ride, $63.80, is flagged as much higher than usual.
      - Wolt, $21.40, twice on November 19, is shown as one possible double charge.
      - In a fake test file, a shop that appears only 2 times is never flagged as much higher than usual.
+     - In a fake test file, a shop with payments of $10.00, $10.00 and $30.01 on different days has the $30.01 flagged as much higher than usual. With $30.00 instead (exactly 3 times), it is not flagged.
+     - In a fake test file, two payments with the same shop and amount on different days are not flagged as a double charge.
      - The sample data shows exactly four unusual charges, each with a short reason: TechWorld Electronics, Bolt ride, Wolt and StreamMax Premium.
      - Every check under "Done means" in `SPEC.md` passes on the finished page.
    - **Depends on:** 3, 5, 6
