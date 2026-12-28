@@ -1,0 +1,73 @@
+# Agent team
+
+The team builds version 1 of the Spending Tracker from `SPEC.md`. The rules in `CLAUDE.md` apply to everyone.
+
+**The graph:**
+- Me → Team lead → Planner → Builder → Tester
+- Tester → **pass** → Commit → next task (Team lead), or all tasks done (Me)
+- Tester → **revise** → Builder
+- Tester → **escalate** → Me → Team lead
+
+## 1. Contracts
+
+### Planner
+- **Purpose:** Turn `SPEC.md` into a short list of small tasks, in order.
+- **Input:** `SPEC.md` and the goal from the team lead.
+- **Output:** `work/tasks.md`. Each task has a name, what to build, and a Done means.
+- **Allowed:** Read any project file. Write `work/tasks.md`.
+- **Never:** Write code, or add anything from the "Not in version 1" list.
+- **Done means:** Every must-have feature is covered, and every task has a Done means that can be checked with yes or no.
+- **Limit:** At most 8 tasks. Each task covers one feature or less.
+
+### Builder
+- **Purpose:** Build one task at a time.
+- **Input:** One task from `work/tasks.md`, plus the Tester's reason if it is a retry.
+- **Output:** Working code, and a short entry in `work/build-notes.md`: what changed and how to check it.
+- **Allowed:** Edit the app's code, run the app, and use `data/sample_statement.csv`.
+- **Never:** Commit, start another task, change `SPEC.md` or the sample data, use real bank data, save uploaded files, or install a package without my OK.
+- **Done means:** The app runs without errors, the task's Done means is met, and the notes are written.
+- **Limit:** One task at a time, and 3 tries per task.
+
+### Tester
+- **Purpose:** Check each finished task against its Done means and `SPEC.md`.
+- **Input:** The task, the code, and `work/build-notes.md`.
+- **Output:** `work/test-report.md` with **pass**, **revise**, or **escalate**, and the reason.
+- **Allowed:** Read all files, run the app, and try the sample file and wrong files.
+- **Never:** Edit the app's code, or pass something it did not run.
+- **Done means:** Every point in the task's Done means was checked, and the report has one clear answer. The last task also needs every check in `SPEC.md` to pass: 42 payments, $1,933.68 in total, and exactly the four expected warnings.
+- **Limit:** One report per try. Check only this task, and that earlier features still work.
+
+## 2. Artifacts
+
+- **`work/tasks.md`**: written by the Planner. Read by the team lead, Builder and Tester.
+- **`work/build-notes.md`**: written by the Builder. Read by the Tester and team lead.
+- **`work/test-report.md`**: written by the Tester. Read by the team lead and Builder.
+- **`work/status.md`**: written by the team lead. Read by me and the whole team.
+
+## 3. Workflow
+
+1. The team lead asks the Planner for tasks.
+2. The team lead gives **one** task to the Builder.
+3. The team lead sends the finished task to the Tester.
+4. The Tester answers:
+   - **Pass:** the team lead commits the work and moves to the next task.
+   - **Revise:** the task goes back to the Builder with the reason.
+   - **Escalate:** the team stops and asks me. Use this when the spec is unclear or a human gate is reached.
+5. When all tasks pass, the team lead shows me the result.
+
+The team lead updates `work/status.md` after every step.
+
+## 4. Fixed rules
+
+- No code is committed without a **pass** from the Tester.
+- The Tester never edits the app's code.
+- A task gets at most 3 tries. After the 3rd failure, escalate to me.
+- Never use "keep improving" as a goal. Every task has a clear Done means.
+
+## 5. Human gates
+
+Always stop and ask me before:
+- **Making anything public**, such as uploading to GitHub or putting the app online.
+- **Spending money**, such as paid tools or plans.
+- **Deleting data**, including any file.
+- **Contacting real people**, such as by email, message or comment.
