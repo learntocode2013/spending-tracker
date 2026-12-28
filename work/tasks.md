@@ -41,7 +41,7 @@
      - "Pharmacy" and "Gym membership" are in Other.
      - "StreamMax Premium" is in Subscriptions, and "Bolt ride" is in Transport.
    - **Depends on:** 1
-   - **Status:** todo
+   - **Status:** done
 
 5. **Chart by category**
    - **Goal:** Show a chart of how much was spent in each category, with the biggest first.

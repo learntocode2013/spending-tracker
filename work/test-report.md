@@ -1,69 +1,63 @@
 # Test report
 
-## Task 3: Clear message for a wrong file (try 1)
+## Task 4: Sort payments into categories (try 1)
 
 **Verdict: pass**
 
 ## Done means
 
-I uploaded each file with Streamlit's test tool. A wrong file had to show one message with the right reason, no code error, and no total or list.
+I checked the page with Streamlit's test tool, using both the sample button and an uploaded file.
 
-| Done means | Result | What the page said |
+| Done means | Result | How I checked it |
 |---|---|---|
-| A file with a missing column | pass | "Missing column: amount." I also tried it without `date` and without `description`. Each time it named the right column. |
-| An empty file | pass | "This file is empty." Also for a file with only blank lines. |
-| A file with column names but no payments | pass | "This file has column names, but no payments." |
-| A file with a word where an amount should be | pass | "The amount on line 3 is not a number." The line number was right. |
-| A file that is not really a CSV | pass | "This file is not a CSV text file. It may be a picture or another kind of file." I tried a real small PNG picture, and the first bytes of a JPG and a ZIP file. |
-| After a wrong file, uploading `data/sample_statement.csv` still works | pass | After each wrong file in the new tests, the sample showed 42 payments and $1,933.68, and the message was gone. |
+| Every payment in the list has exactly one category | pass | All 42 sample payments had one category, and it was the one I expected from `SPEC.md`. The `category` column is not hidden. |
+| The counts are Food 21, Transport 10, Rent 1, Shopping 4, Subscriptions 4, Other 2 | pass | The button and the uploaded sample file both gave exactly these counts. |
+| "Pharmacy" and "Gym membership" are in Other | pass | Checked by name in the sample list. |
+| "StreamMax Premium" is in Subscriptions, and "Bolt ride" is in Transport | pass | Checked by name in the sample list. |
 
-## The user's decisions
+## The user's decision on shop names
 
-| Decision | Result | What the page said |
+I uploaded fake statements with all 16 shops in `SPEC.md`, plus Rent.
+
+| Part of the decision | Result | How I checked it |
 |---|---|---|
-| A negative amount makes the file wrong | pass | "The amount on line 3 is negative." Tried with -5.00 and -0.01. |
-| A missing date makes the file wrong | pass | "The date is missing on line 3." |
-| A date that is not real makes the file wrong | pass | "The date on line 3 is not a real date in the form year-month-day, like 2026-11-30." Tried with February 30, February 29 in 2026, month 13, and a word. |
+| The name can be anywhere in the description | pass | Each name was found with other words or signs around it, such as "Card 123 Lidl City 9" and "PAY*Lidl, (May)". |
+| Only whole words count | pass | With a letter added to the start or end of each name, the payment went in Other. So did "Thunderbolt Cinema", "Parents gift", "Rental car" and "TechWorld" alone. |
+| Capital letters do not matter | pass | Each name worked in all capitals and in all small letters. |
 
-## Good files are not refused
+## Tasks 1, 2 and 3 still work
 
-Eight versions of a small fake file were accepted. By hand, 10.25 + 4.50 = 14.75, and the page showed 2 payments and $14.75 each time. The versions included Windows line ends, blank lines, a comma inside quote marks, accents, and a real leap day.
-
-## Tasks 1 and 2 still work
-
-All their tests pass: the sample button, 42 payments, $1,933.68, dollar signs, uploading a different file, the "Demo only" message, and not saving the upload.
+All their 23 tests pass.
 
 ## Tests
 
 Command: `uv run python -m unittest discover -s tests -v`
 
-Result: 23 tests ran, 23 passed.
+Result: 30 tests ran, 30 passed.
 - `tests/test_task1_sample_data.py`: 4 passed
 - `tests/test_task2_upload.py`: 7 passed
-- `tests/test_task3_wrong_file.py`: 12 passed (new)
+- `tests/test_task3_wrong_file.py`: 12 passed
+- `tests/test_task4_categories.py`: 7 passed (new)
 
-I also checked that the new tests can fail. In temporary copies outside the project, I used the app from before this task, and a version with the negative amount and date checks weakened. The tests failed for both, as they should.
+I also checked that the new tests can fail. I used three temporary copies outside the project: the app from before this task, one that also matched parts of words, and one where capital letters mattered. Some tests failed for each copy, as they should.
 
 ## Steps from the build notes
 
-- **Start the app:** it started on a free port, and the page address and health check answered without errors. I then stopped it.
-- **Upload the wrong files, then the sample:** all worked, using Streamlit's test tool.
+- **Start the app:** it started on a free port, and the page address and health check answered. I then stopped it.
+- **Click the sample button, then upload the sample file:** both worked, using Streamlit's test tool.
 
 ## Not checked
 
-- I did not look at the page or upload a file in a real browser. The uploads and clicks were simulated.
+- I did not look at the page in a real browser. The clicks and uploads were simulated.
 
 ## Notes, not failures
 
-No Done means or decision covers these.
+No Done means, `SPEC.md` rule or decision clearly covers notes 1 and 3. Note 2 follows the decision, but the user may not expect it.
 
-1. **Wrong line number for a missing quote mark.** I opened a quote on line 2 of a 5-line file and never closed it. The message gave the right reason, a quote mark that is missing or in the wrong place, but said line 5. In a long file this could send the user to the wrong place. A small fix would be to leave out the line number in this message.
-2. **Two stray quote marks can hide payments.** With one stray quote on line 2 and another on line 4, the app joined lines 2 to 4 into one payment. It showed 2 payments and $12.25 with no message, though the file had 4 payment lines worth $23.50. CSV files allow text in quotes to cover several lines, so this is hard to detect.
-3. **An accented file saved in an older format** is refused with "It may be a picture or another kind of file." That part is not true for this file, but the advice to save it again as "CSV UTF-8" is right.
-4. **A very long description** (140,000 letters) is refused with the quote mark message, which is the wrong reason. A real statement is very unlikely to have this.
-5. **The Builder's question:** a payment with an empty description is accepted, and so is an amount of 0 (total $0.00). The user can decide if this is right.
-6. **An amount written as `1_000`** is accepted as $1,000.00.
+1. **Two shops in one description.** "Bolt gift for Zara" is in Transport, because the app uses the first match in the `SPEC.md` order.
+2. **Any description with the word "rent" is in Rent**, such as "Car rent" and "Rent-a-car". This matters for task 6, because rent is never flagged as a large purchase. A "Car rent" of $500 would not be flagged.
+3. **Names written a little differently are in Other:** "H & M" with spaces, "Bean and Leaf Cafe", "Maxi  Market" with two spaces, "BOLT_RIDE" with an underscore, and "Netflix2".
 
 ## Summary
 
-**pass**: all Done means and both decisions are met, good files are accepted, tasks 1 and 2 still work, and all 23 tests pass.
+**pass**: every Done means and the user's decision on shop names are met, tasks 1 to 3 still work, and all 30 tests pass.

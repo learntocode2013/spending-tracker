@@ -4,10 +4,10 @@
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
 ## Now
-- **Current task:** Task 4: Sort payments into categories (not started yet)
+- **Current task:** Task 5: Chart by category (not started yet)
 - **Tries used:** 0 out of 3
 - **Last verdict:** None yet
-- **Next owner:** Me (answer open question 1), then Builder
+- **Next owner:** Builder
 
 ## History
 _Every step of the loop adds one short line at the end: the task, which agent worked, and what happened._
@@ -16,14 +16,17 @@ _Every step of the loop adds one short line at the end: the task, which agent wo
 - Task 3: Builder built it, ready for testing.
 - Task 3: Tester checked it, verdict pass, 0 out of 3 tries used.
 - Task 3: I gave my OK. Team lead marked it done and committed it.
+- Task 4: I answered the shop-name question. Team lead gave the task to the Builder.
+- Task 4: Builder built it, ready for testing.
+- Task 4: Tester checked it, verdict pass, 0 out of 3 tries used.
+- Task 4: I gave my OK. Team lead marked it done and committed it.
 
 ## Waiting for my approval
 Nothing right now
 
 ## Open questions
-1. How should shop names be matched? Suggested: look for the shop name as whole words in the description, and ignore capital letters. "Same shop" means the same shop name from SPEC.md, or the same full description for other shops.
-2. If one payment breaks two rules, show it once or twice? Suggested: once, with both reasons.
-3. Is putting the app online part of version 1? Suggested: do it as a separate step after all tasks pass, with my OK.
+1. Should a payment like "Car rent" count as Rent? Any description with the word "rent" does now, so it would never be flagged as a large purchase. I need to answer this before task 6.
+2. Is putting the app online part of version 1? Suggested: do it as a separate step after all tasks pass, with my OK.
 
 ## My decisions
 - 2026-12-28: I approved the plan in work/tasks.md (7 tasks).
@@ -33,3 +36,7 @@ Nothing right now
 - 2026-12-28: If a file has a negative amount, such as a refund, treat the file as wrong and show a clear message.
 - 2026-12-28: If a date is missing or is not a real date, treat the file as wrong and show a clear message.
 - 2026-12-28: Task 3 passed the Tester on the first check, and I gave my OK.
+- 2026-12-28: To match shop names, look for the shop's name as whole words anywhere in the description, and ignore capital letters. For shops not in SPEC.md, payments are from the same shop only if their full descriptions match.
+- 2026-12-28: If one payment breaks two rules, show it once, with both reasons.
+- 2026-12-28: Run the loop for tasks 4, 5 and 6, one at a time. Stop at every human gate and wait for my answer.
+- 2026-12-28: Task 4 passed the Tester on the first check, and I gave my OK.

@@ -57,3 +57,22 @@ _The Builder writes here after each task._
   - Dates must be year-month-day, like 2026-11-30. A date like 30/11/2026 is refused, because `SPEC.md` allows only one layout.
   - Extra columns are now ignored. Before, they were shown in the list.
   - A payment with an empty description, or an amount of 0, is accepted. No decision covers these.
+
+## Task 4: Sort payments into categories (try 1)
+
+- **Files changed:** `app.py`
+- **What changed and why:**
+  - Added the shop lists from `SPEC.md` near the top of the file.
+  - Added `find_category`, which gives a payment one category. A small helper, `has_shop_name`, looks for the shop's name as whole words anywhere in the description and ignores capital letters, as the user decided. If no shop matches, the category is Other.
+  - The payment list now has a fourth column, `category`. The sample button and uploaded files use the same function, so both show it.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py`, open the page and click "Try the sample data". The list should have a `category` column. "Pharmacy" should be in Other, and "Bolt ride" in Transport.
+  2. Upload `data/sample_statement.csv`. You should see the same categories.
+- **What I checked:**
+  - The app starts and answers without errors, and all 23 existing tests pass. The new column did not break any of them.
+  - With Streamlit's test tool, the button and the uploaded sample file both gave Food 21, Transport 10, Rent 1, Shopping 4, Subscriptions 4, Other 2. The total is still $1,933.68.
+  - I uploaded a fake file with 20 tricky names. For example, "BOLT RIDE" is Transport and "Card 12 h&m Store" is Shopping, but "Thunderbolt" and "Parents" are Other. I did not look at the page in a real browser.
+- **Unsure about:**
+  - If a description names shops from two categories, such as "Bolt gift for Zara", the first category in the `SPEC.md` order is used (here Transport). No decision covers this.
+  - Any description with the word "rent" is in Rent, so "Car rent" is too. This follows the whole-word decision. It matters for task 6, because rent is never flagged as a large purchase.
+  - A name written differently, such as "H & M" with spaces or "Bean and Leaf Cafe", goes in Other.

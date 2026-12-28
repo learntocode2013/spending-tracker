@@ -2,6 +2,7 @@
 import csv
 import io
 import math
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -13,6 +14,15 @@ SAMPLE_FILE = Path(__file__).parent / "data" / "sample_statement.csv"
 
 # The columns every file must have.
 COLUMNS = ["date", "description", "amount"]
+
+# The shops in each category, from SPEC.md. Everything else goes in "Other".
+CATEGORIES = {
+    "Food": ["Maxi Market", "Lidl", "Wolt", "Glovo", "Coffee Corner", "Bean & Leaf Cafe"],
+    "Transport": ["Bolt", "bus pass"],
+    "Rent": ["Rent"],
+    "Shopping": ["Zara", "H&M", "Bookstore", "TechWorld Electronics"],
+    "Subscriptions": ["Netflix", "Spotify", "Cloud Storage Plus", "StreamMax"],
+}
 
 
 class WrongFile(Exception):
@@ -118,8 +128,27 @@ def read_statement(content):
     return pd.DataFrame(payments, columns=COLUMNS)
 
 
+def has_shop_name(description, shop):
+    """Check if the shop's name is in the description, as whole words."""
+    # No letter or digit may touch the name, so "Rent" is not found in "Parents".
+    # re.escape makes special characters in a name count as normal text.
+    pattern = r"(?<!\w)" + re.escape(shop) + r"(?!\w)"
+    return re.search(pattern, description, re.IGNORECASE) is not None
+
+
+def find_category(description):
+    """Return the first category with a shop named in the description."""
+    for category, shops in CATEGORIES.items():
+        for shop in shops:
+            if has_shop_name(description, shop):
+                return category
+    return "Other"
+
+
 def show_payments(payments):
-    """Show the total and a list of all payments."""
+    """Show the total and a list of all payments, each with its category."""
+    payments = payments.assign(category=payments["description"].map(find_category))
+
     st.metric("Total spent", f"${payments['amount'].sum():,.2f}")
 
     st.subheader(f"All payments ({len(payments)})")
