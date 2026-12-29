@@ -24,6 +24,9 @@ id_ed25519*
 /data/*
 !/data/sample_statement.csv
 
+# The log of commands Claude Code ran. It stays on this computer.
+/work/command-log.md
+
 # Python temporary files and installed packages
 .venv/
 venv/
