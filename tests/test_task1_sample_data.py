@@ -44,7 +44,8 @@ class SampleDataTest(unittest.TestCase):
     def test_list_amounts_are_in_dollars(self):
         # The page tells the browser how to show each column.
         columns = json.loads(self.page.dataframe[0].proto.columns)
-        self.assertEqual(columns["amount"]["type_config"]["format"], "$%.2f")
+        # Dollars, two decimals and a comma for thousands (app-style skill), like $1,250.00.
+        self.assertEqual(columns["amount"]["type_config"]["format"], "$%,.2f")
         for name in ("date", "description", "amount"):
             self.assertFalse(columns.get(name, {}).get("hidden", False))
 

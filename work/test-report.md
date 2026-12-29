@@ -1,85 +1,72 @@
 # Test report
 
-## Task 7: Flag much higher charges and double charges (try 1)
+## Task 8: Match every screen to the app-style skill (try 3)
 
 **Verdict: pass**
 
-## Done means
+The problem from try 2 is fixed. The sorted "Amount" heading is now complete on a phone, and nothing else broke. Every screen I checked matches the skill.
 
-I checked the page in two ways: with Streamlit's test tool, and in Chrome without a window, where I looked at pictures of the page.
+## Done means
 
 | Done means | Result | How I checked it |
 |---|---|---|
-| Bolt ride, $63.80, is flagged as much higher than usual | pass | Its box says "more than 3 times the typical $7.23". By hand, the middle of the 9 Bolt amounts is $7.23. |
-| Wolt, $21.40, twice on November 19, is one possible double charge | pass | There is one Wolt box, and it says "twice on this day". Both payments are still in the list. |
-| A shop that appears only 2 times is never flagged as much higher | pass | Fake files with $1.00 and $190.00, and with $50.00 and $160.00. Nothing was flagged. |
-| $10.00, $10.00 and $30.01 flags the $30.01. With $30.00, it is not flagged | pass | I uploaded both fake files. Only $30.01 was flagged. |
-| Same shop and amount on different days is not a double charge | pass | A fake file with $10.00 on two days. Nothing was flagged. |
-| The sample shows exactly four unusual charges, each with a short reason | pass | The button and the uploaded sample file both showed the same four, each with the right reason. |
-| Every check under "Done means" in `SPEC.md` passes on the finished page | pass | See the next table. |
+| The build notes list each screen, what did not match, and what was fixed | pass | I read the notes for all three tries. |
+| Every screen matches the skill, wide and on a phone | pass | My own Chrome pictures at 1200 (mouse) and 390 (touch), compared with the skill's rules. |
+| Nothing that already matched was changed | pass | I compared `app.py` with the last commit. Only the payment list changed, and the changes fix real mismatches. The side effects are explained below. |
+| The sample still gives 42 payments, $1,933.68 and the same four unusual charges | pass | Button and upload, with the tests and in Chrome: Wolt $21.40, TechWorld Electronics $489.00, Bolt ride $63.80, StreamMax Premium $19.99. |
+| All older tests still pass | pass | See "Tests". |
 
-## Done means in SPEC.md
+## The payment list
 
-I checked each one with the test tool and in Chrome. I did not tick the boxes in `SPEC.md`.
+- **Sorted headings:** all four, sorted up and down, are complete at 390 and 1200, from the button and the upload.
+- **Sample at 390:** it does not scroll sideways, from the button or the upload (the columns and the box are both 356 wide). I looked at all 42 payments from the button. Nothing is cut.
+- **Long descriptions:** 86, 115 and 298 characters, normal and in capitals, as payment 21 of 22. All six can be read to the end at both sizes.
+- **Large amounts and categories:** $1,234,567.89 and "Subscriptions" are complete at both sizes. In these files you must scroll sideways to see them at 390, and for the longer descriptions also at 1200.
+- **Narrower Description column:** I estimated the lines for 80,000 made-up descriptions. 39 seemed to need a 4th line. I put some of these in real files, and they all fitted in 3 lines at 390. A long word can be split over two lines, such as "SUPERMARKE / T". It is still complete. This also happened in try 2.
 
-| Check | Result | What I saw |
+## The Builder's two open points
+
+Both are about a 390-wide window on a computer with a mouse.
+
+1. **The sample scrolls sideways a little: not a mismatch.** I measured 20 pixels, and 1 pixel before this task. The skill says: "The payment list may scroll inside its box." The page itself does not scroll sideways, and everything can be reached. The old list needed less space because it cut off text, such as "TechWorld Electron".
+2. **Streamlit's three-dot menu covers part of "Amount" while the mouse is on it: not a mismatch.** The skill's rule "nothing may be cut off or overlap" is about the phone. When I tapped at phone size, the menu did not appear. With a mouse, the word is complete again when the mouse moves away. The list from before this task did the same, and also covered part of "category".
+
+## Other screens
+
+| Screen | Result | What I saw |
 |---|---|---|
-| I can upload the file and see 42 payments with a total of $1,933.68 | pass | "All payments (42)" and $1,933.68 |
-| Every payment has a category, and there is a chart by category | pass | Food 21, Transport 10, Rent 1, Shopping 4, Subscriptions 4, Other 2. The chart shows the biggest first. |
-| Four unusual charges are flagged, and nothing else | pass | "Unusual charges (4)", with the four below |
-| - TechWorld Electronics, $489.00: large purchase | pass | "Large purchase: this is over $200." |
-| - Bolt ride, $63.80: much higher than usual | pass | "Much higher than usual: this is more than 3 times the typical $7.23 at this shop." |
-| - Wolt, $21.40, twice on November 19: possible double charge | pass | "Possible double charge: this shop charged $21.40 twice on this day." |
-| - StreamMax Premium, $19.99: new subscription | pass | "New subscription: not one of the usual ones (Netflix, Spotify, Cloud Storage Plus)." |
-| A wrong file shows a clear message instead of crashing | pass | Five kinds of wrong file each gave one message and no code error. I saw one of them in Chrome, a word instead of an amount. |
+| Start page | pass | Right order, yellow warning with the exact words |
+| Sample button and uploaded sample file | pass | Right order, words, colors and amounts |
+| Nothing unusual | pass | "Unusual charges (0)" and a calm sentence, no red box |
+| Wrong files, all 12 kinds of message | pass | Each starts with "This file cannot be used.", with no code error |
 
-## The user's decisions
-
-| Decision | Result | How I checked it |
-|---|---|---|
-| Shops in `SPEC.md`: whole words, and capital letters do not matter | pass | "WOLT 1" and "card wolt" counted as one shop. |
-| Other shops: the full descriptions must match | pass | "Gym" and "Gym north" counted as two shops. |
-| A payment that breaks two rules is shown once, with both reasons | pass | Two StreamMax payments on one day gave one box with two reasons. Two $300.00 Lidl payments gave one box with three reasons. |
-
-## Exact limits and fake files
-
-- **Fake statement with 23 payments:** by hand, I expected 4 flagged charges and a total of $1,002.49. The page showed exactly that, so the answers are not written into the code. All 23 payments were in the list. With the lines in reverse order, the same charges were flagged.
-- **Cents:** I tried 300 made-up shops with typical prices from $0.01 to $3.00. A payment of exactly 3 times the price was never flagged. One cent more was always flagged.
-- **An even number of payments:** for $10, $10, $20 and a fourth payment, the limit is $45.00. $45.00 was not flagged, and $45.01 was.
+Nothing went past the edge of the page on any of these screens.
 
 ## Tests
 
-Command: `uv run python -m unittest discover -s tests -v`
+Command: `uv run --offline python -m unittest discover -s tests`
 
-Result: 54 tests ran, 54 passed. Tasks 1 to 6 still work.
-- Tasks 1 to 6: the 42 older tests passed
-- `tests/test_task7_higher_and_double.py`: 12 passed (new)
+- Before I added a test: 63 ran, 63 passed.
+- I added 1 test to `tests/test_task8_style.py`: the sample's columns fit in the list on a phone.
+- Now: 64 ran, 64 passed.
+- The tests only check the sizes the page asks for. I checked how it looks in the pictures.
 
-I also ran the new tests on 10 copies of the app, outside the project, each with one mistake added:
-- Nine copies failed, as they should.
-- The copy that needs only 2 payments instead of 3 still passed. This is not a gap: with 2 payments, neither can be more than 3 times their median, so that change makes no difference.
+## Steps from the build notes (try 3)
 
-## Steps from the build notes
-
-1. **Click the sample button:** done in Chrome, on a wide screen (1280) and a narrow one (420). Both showed the four charges, and the text fitted.
-2. **Upload the sample file:** done in Chrome. It showed the same four.
-3. **Upload 10, 10 and 30.01, then 30.00:** done with the test tool. In Chrome, I saw the $30.01 flagged as part of the 23-payment file.
-
-I stopped the app and the Chrome I started.
+1. **Open the sample at 390:** done.
+2. **Tap "Amount" twice:** done. The arrow points up, then down, and the whole word can be read.
+3. **No sideways scrolling, and "TechWorld Electronics" is complete on two lines:** done.
 
 ## Not checked
 
-- Other browsers, such as Safari and Firefox.
-- In Chrome, I saw only the first rows of the payment list, because it scrolls. The test tool checked that all rows are there.
-- The other kinds of wrong file were checked with the test tool, not in Chrome.
+- A real phone (I used Chrome's phone mode), other browsers such as Safari, dark mode and the live app.
 
-## Notes, not failures
+I stopped the app and the Chrome I started.
 
-1. **Capital letters for shops not in `SPEC.md`:** "Gym" and "GYM" count as two shops, so the same amount at both on one day is not flagged. The decision says the full descriptions must match, but not if capital letters matter. The user can decide this later.
-2. **Rent:** the two new rules can flag rent. This follows `SPEC.md`, which leaves rent out of only the large purchase rule. One effect: all descriptions with the word "rent" count as one shop, so after two "Car rent" payments of $50, a $700 "July rent" is flagged as much higher.
-3. If a shop's typical amount is $0.00, any payment above $0 there is flagged as much higher. Two $0.00 payments on one day are flagged as a double charge.
-4. An extra space at the end of a description makes it a different shop, if the shop is not in `SPEC.md`.
+## For the user to know
+
+Rows in the payment list are taller than before this task, so about 6 payments show at once instead of about 10. This breaks no rule. It is the price for showing every name completely.
 
 ## Summary
 
-**pass**: every Done means for this task and every check in `SPEC.md` is met, in the tests and on the page in Chrome. Tasks 1 to 6 still work, and all 54 tests pass.
+**pass**: the sorted "Amount" heading is fixed, long text is still complete, the sample gives the right answers, and all 64 tests pass.

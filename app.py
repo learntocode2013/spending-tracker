@@ -268,12 +268,35 @@ def show_payments(payments):
 
     show_unusual_charges(payments)
 
+    # By default, Streamlit sets the column widths from the first payments only, and cuts
+    # longer text. So we work out the widths (in pixels) from all payments.
+    # A row has room for 3 lines. One line fits half of the longest description, because
+    # text wraps between words and can leave some space empty. A letter is about 9 wide.
+    # encode() counts wide characters, such as emojis, as more than one letter.
+    longest = max(len(text.encode()) for text in payments["description"])
+    # The 12 is for the empty space at the sides. With 16, the sample would not fit on a phone.
+    description_width = max(100, 12 + math.ceil(longest * 9 / 2))
+    # A digit is 7 wide. The 16 is the empty space at the sides.
+    longest_amount = max(len(f"${amount:,.2f}") for amount in payments["amount"])
+    # The heading "Amount" needs 66 when it is sorted, because it then also has an arrow.
+    amount_width = max(69, 16 + longest_amount * 7)
+
     st.subheader(f"All payments ({len(payments)})")
     st.dataframe(
         payments,
         hide_index=True,
-        # Show amounts in dollars with two decimals, like $650.00.
-        column_config={"amount": st.column_config.NumberColumn(format="$%.2f")},
+        row_height=65,  # Streamlit only wraps text in rows taller than 64
+        # The heading people see above each column.
+        column_config={
+            "date": "Date",
+            "description": st.column_config.TextColumn("Description", width=description_width),
+            # Show amounts in dollars with a comma for thousands, like $1,250.00.
+            "amount": st.column_config.NumberColumn(
+                "Amount", format="$%,.2f", width=amount_width
+            ),
+            # Wide enough for the longest category, "Subscriptions".
+            "category": st.column_config.TextColumn("Category", width=97),
+        },
     )
 
 

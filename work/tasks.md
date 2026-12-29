@@ -74,3 +74,14 @@
      - Every check under "Done means" in `SPEC.md` passes on the finished page.
    - **Depends on:** 3, 5, 6
    - **Status:** done
+
+8. **Match every screen to the app-style skill**
+   - **Goal:** Check every screen against `.claude/skills/app-style/SKILL.md`, and fix only what does not match. The screens are: the start page, the results from the sample button, the results from an uploaded file, a file with nothing unusual, and a wrong file.
+   - **Done means:**
+     - `work/build-notes.md` lists each screen, what did not match, and what was fixed.
+     - Every screen matches the skill, on a wide screen and on a phone (about 390 wide).
+     - Nothing that already matched the skill was changed.
+     - The sample file still gives 42 payments, $1,933.68, and the same four unusual charges.
+     - All older tests still pass.
+   - **Depends on:** 7
+   - **Status:** done

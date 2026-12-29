@@ -145,3 +145,79 @@ _The Builder writes here after each task._
   - All descriptions with the word "rent" count as one shop, so "Car rent" and "May rent" are compared with each other. `SPEC.md` excludes rent only from the large purchase rule, so the two new rules can flag rent.
   - The typical amount is worked out from all payments at the shop, including the one being checked. This follows the $10.00, $10.00, $30.01 example.
   - Two real purchases of the same price on one day, such as two bus tickets, are also flagged. That is why the page says "possible".
+
+## Task 8: Match every screen to the app-style skill (try 1)
+
+- **Files changed:** `app.py` (only the settings of the payment list)
+- **What did not match, on each screen:**
+
+  | Screen | What did not match | What was fixed |
+  |---|---|---|
+  | Start page | Nothing | Nothing |
+  | Results from the sample button | The headings in the payment list had no capital letter: "date", "description", "amount", "category" | Now "Date", "Description", "Amount", "Category" |
+  | Results from an uploaded file | The same headings. Also, amounts of $1,000 or more in the payment list had no comma: $1250.00 | The same headings. Amounts now look like $1,250.00 |
+  | A file with nothing unusual | The same headings | The same headings |
+  | A wrong file (all 12 kinds of message in `app.py`) | Nothing | Nothing |
+
+- **Why:** The skill says labels start with one capital letter, and money has a comma for thousands. All results use the same list, so one small change fixes every screen. The file itself must still have the small-letter names `date,description,amount`.
+- **One older test now fails, and I think the test needs an update:** `test_list_amounts_are_in_dollars` in `tests/test_task1_sample_data.py` (line 47) wants the exact setting `$%.2f`. That setting is what leaves out the comma. The new one is `$%,.2f`. The skill and this test cannot both be met without a trick in the code, so I followed the skill. I did not change the test. The other 53 tests pass.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py`, open the page and click "Try the sample data". Look at the headings in the payment list. The total, the 42 payments and the four unusual charges are the same as before.
+  2. Upload a fake file with a payment of 1250. The list should show $1,250.00.
+- **What I checked:**
+  - The app starts and answers without errors.
+  - I went through the skill rule by rule, using the code and pictures from Chrome (without a window), at 1200 and 390 wide, before and after the change. I used the start page, the sample button, the uploaded sample file, a file with nothing unusual, a file with big amounts and long names, a file with only $0.00, and 13 wrong files that cover all 12 kinds of message.
+  - Nothing on the page went past the edge of the screen, and long text in the unusual charges wrapped.
+  - The sample button and the uploaded sample file still give 42 payments, $1,933.68, and Wolt, TechWorld Electronics, Bolt ride and StreamMax Premium.
+- **Unsure about:**
+  - In the payment list, a very long description is cut at the edge of its column, on wide and phone screens. The skill says nothing may be cut off, but also that the list may scroll inside its box. It does not say if a long name may be cut there. I left it as it is. The names I saw in the sample file fit.
+  - One message says "value(s)": "It has 4 value(s), but there should be 3." No rule in the skill is clearly against it, so I left it.
+
+## Task 8: Match every screen to the app-style skill (try 2)
+
+- **Files changed:** `app.py` (only the payment list)
+- **What was wrong:** The Tester found that the end of a very long description was cut off. The cause is bigger than that: Streamlit sets the column widths from about the first 10 payments, and never wider than 500. So text further down could be cut too. In my pictures of the old list at 390 wide:
+  - the sample file showed "TechWorld Electron" instead of "TechWorld Electronics"
+  - in a fake file, a large amount far down lost its first digit: $1,234,567.89 showed as ",234,567.89"
+  - in the same file, "Subscriptions" touched the edge and its end was cut
+- **What changed and why:**
+  - The app now works out the widths of Description and Amount from all payments in the file. Category has a fixed width that fits "Subscriptions".
+  - Rows are taller (65 instead of 35), because Streamlit only wraps text in tall rows. Each row has room for 3 lines, and the Description column is wide enough for the longest description to fit in them.
+  - If the list gets wider than the screen, it scrolls sideways inside its box.
+- **What is lost:** Every row is taller, also for short names. The box shows about 6 payments at a time instead of about 10. Sorting by clicking a heading, the scrolling box, the headings and the amount format are kept.
+- **Why not one line per row:** I tried it. The sample file then needs 388 pixels, but a phone 390 wide has 356 in the box, so it had to scroll sideways.
+- **Screens:** The results from the sample button, an uploaded file and a file with nothing unusual all use this list, so all three are fixed. The start page and wrong files did not change.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py`, open the page about 390 wide and click "Try the sample data". Scroll down the list to 2026-11-22. "TechWorld Electronics" should be complete, on two lines, with no sideways scrolling.
+  2. Upload the fake file from `work/test-report.md`. Scroll the list slowly to the right until you see the end of the description, "number 12". At the far right you only see the end of the first line, because the last line can be shorter.
+- **What I checked:**
+  - The app starts and answers without errors. All 60 tests pass, and I did not change any test.
+  - Pictures from Chrome (without a window) at 1200 and 390 wide, scrolling with the mouse wheel. The ends of a 120-letter and a 301-letter description could be read at both sizes.
+  - The sample file, with the button and uploaded, does not scroll sideways at 390.
+  - Harder fake descriptions could be read to the end: all capitals, 120 letters without a space, 80 times "W", 80 times "m", 24 times "WWWW", Chinese letters, and a text of 1,000 letters. Symbols, a link and HTML appeared exactly as written.
+  - Clicking the Amount heading at 390 still sorted the list.
+- **Unsure about:**
+  - The widths are estimates: about 9 pixels for a letter. Normal text has room to spare. A test with 24 times "WWWW" just fitted in 3 lines, so another text made only of very wide letters might not.
+  - On a phone, while a sorted heading is selected, Streamlit's arrow and menu cover part of the word "Amount". I did not check if the old list did this too.
+
+## Task 8: Match every screen to the app-style skill (try 3)
+
+- **Files changed:** `app.py` (two numbers and their comments, only for the payment list)
+- **What was wrong:** On a phone, about 1 pixel of the "t" in "Amount" was cut off after sorting by it. The column was 65 wide, and the sorted heading needs 66.
+- **What changed and why:**
+  - The smallest width of Amount is now 69 instead of 65, so the arrow and the whole word fit.
+  - The extra space in Description is now 12 instead of 16. Without this, the sample needs 358 pixels but has 356 on a phone, so it would scroll sideways.
+  - I did not use the Tester's idea of 8.5 pixels for a letter. That takes more space away the longer a text is, about 75 pixels for 300 letters. My way always takes only 4.
+- **Screens:** The sample button, an uploaded file and a file with nothing unusual all use this list. The start page and wrong files did not change.
+- **How to try it:**
+  1. Run `uv run streamlit run app.py`, open the page on a phone screen 390 wide and click "Try the sample data".
+  2. Tap the heading "Amount" once, then again. The arrow points up, then down, and the whole word can be read.
+  3. The list should not scroll sideways. "TechWorld Electronics" on 2026-11-22 is complete, on two lines.
+- **What I checked:**
+  - The app starts and answers without errors. All 63 tests pass, and I did not change any test.
+  - Pictures from Chrome (without a window) of all four headings, sorted up and down, at 390 (by tapping) and 1200 (with a mouse). No heading is cut.
+  - The sample at 390, with the button and uploaded, does not scroll sideways.
+  - Descriptions of about 300 letters, one normal and one in capitals, and "POS PURCHASE 4411 INTERNATIONAL SUPERMARKET DOWNTOWN WASHINGTON DC" can be read to the end at 390 and 1200. $1,234,567.89 and "Subscriptions" are complete.
+- **Unsure about:**
+  - In a narrow window on a computer, Streamlit shows a small menu (three dots) while the mouse is on a heading. It covers part of "Amount". The word is complete again when the mouse moves away. The list from before this task did the same, and it did not happen when tapping at phone size. I left it.
+  - In that same narrow computer window, the scroll bar takes some space, so the sample scrolls sideways a little, about as much as in try 2. In the list from before this task it was about 1 pixel. At phone size it does not scroll.
