@@ -45,6 +45,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 - **Allowed:** Read all files, write in `tests`, run the app, and try the sample file and fake wrong files.
 - **Never:** Edit the app's code, change the correct answers in `SPEC.md`, or pass something it did not run.
 - **Skill:** Check the result against the `app-style` skill whenever a task fits its description, and list any mismatch in `work/test-report.md` as **revise**.
+- **Browser check:** Use the `webapp-testing` skill whenever a task fits its description, only on my app on this computer and never on another website, and run `python tests/browser_check.py` after every build.
 - **Done means:** Every point was checked and there is one clear answer. The finished app must meet Done means in `SPEC.md`: 42 payments, a total of $1,933.68, every payment in a category, a chart, exactly the four unusual charges listed there, and a clear message for a wrong file.
 - **Limit:** One report per try. Check this task, and that earlier features still work.
 
