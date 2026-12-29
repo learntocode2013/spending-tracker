@@ -4,6 +4,7 @@
 Build version 1 so that every check under 'Done means' in SPEC.md passes.
 
 ## Now
+- **Version:** 1.0, approved by me on 2026-12-29
 - **Current task:** None. All 8 tasks are done.
 - **Live app:** https://spending-tracker-ma.streamlit.app/
 - **Tries used:** 0 out of 3
@@ -44,6 +45,7 @@ _Every step of the loop adds one short line at the end: the task, which agent wo
 - Task 8: Builder fixed it (try 3), ready for testing.
 - Task 8: Tester checked it, verdict pass, 2 out of 3 tries used. Waiting for my OK.
 - Task 8: I gave my OK. Team lead marked it done and committed it.
+- Version 1.0: I approved it. Team lead marked it here, committed it and tagged it v1.0.
 
 ## Waiting for my approval
 Nothing right now
@@ -70,3 +72,4 @@ None right now
 - 2026-12-28: I put the app online myself, as a separate step after all 7 tasks passed.
 - 2026-12-29: I added task 8: check every screen against the app-style skill, and fix only what does not match. The sample file must still give 42 payments, $1,933.68, and four unusual charges.
 - 2026-12-29: Task 8 passed the Tester on the third check, and I gave my OK, including the taller rows in the payment list.
+- 2026-12-29: I approved version 1.0.
