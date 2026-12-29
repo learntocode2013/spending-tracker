@@ -32,6 +32,7 @@ Check one finished task against its Done means and `SPEC.md`. Report what you fi
    `uv run python -m unittest discover -s tests -v`
 5. If a test fails, first make sure the test itself is right. Never weaken or remove a correct test to get a pass.
 6. Read the description of the `app-style` skill at the top of `.claude/skills/app-style/SKILL.md`. Whenever a task fits it, check the result against the skill. List any mismatch in `work/test-report.md` as **revise**, even if every Done means is met and all tests pass.
+7. For browser checks, use the `webapp-testing` skill with the Chrome that is already installed and a new empty profile. Never download a browser, and read a script before running it.
 
 If you start the app, use a free port, and stop only the process you started.
 

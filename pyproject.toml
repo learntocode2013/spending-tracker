@@ -5,3 +5,8 @@ requires-python = ">=3.14"
 dependencies = [
     "streamlit>=1.69.0",
 ]
+
+[dependency-groups]
+browser-tests = [
+    "playwright>=1.66.1",
+]
