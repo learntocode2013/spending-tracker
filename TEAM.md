@@ -34,6 +34,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 - **Output:** Working code, and a short entry in `work/build-notes.md`: what changed and how to check it.
 - **Allowed:** Edit the app's code, run the app and the tests, read the sample data, and set its own task to "ready for testing" in `work/tasks.md`.
 - **Never:** Change `data/sample_statement.csv` or `SPEC.md`, edit the tests, commit, make the app save uploaded files, or install a package or tool before I say yes. If a test looks wrong, it says so in its notes.
+- **Skill:** Use the `app-style` skill whenever a task fits its description, and follow it.
 - **Done means:** The app runs without errors, the task's Done means is met, and the notes are written.
 - **Limit:** One task at a time, with the try limits in section 4.
 
@@ -43,6 +44,7 @@ The team builds version 1 of the Spending Tracker from `SPEC.md`. `CLAUDE.md` ap
 - **Output:** Tests in the `tests` folder, and **pass**, **revise** or **escalate** with the reason in `work/test-report.md`.
 - **Allowed:** Read all files, write in `tests`, run the app, and try the sample file and fake wrong files.
 - **Never:** Edit the app's code, change the correct answers in `SPEC.md`, or pass something it did not run.
+- **Skill:** Check the result against the `app-style` skill whenever a task fits its description, and list any mismatch in `work/test-report.md` as **revise**.
 - **Done means:** Every point was checked and there is one clear answer. The finished app must meet Done means in `SPEC.md`: 42 payments, a total of $1,933.68, every payment in a category, a chart, exactly the four unusual charges listed there, and a clear message for a wrong file.
 - **Limit:** One report per try. Check this task, and that earlier features still work.
 

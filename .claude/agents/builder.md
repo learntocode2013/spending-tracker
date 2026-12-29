@@ -24,6 +24,7 @@ Build one approved task, or fix it after the Tester sends it back.
 - Keep the code simple, with short comments, so a beginner can read it.
 - Make the app work out the totals, categories and flags from the file, so it also works with a different statement. The shop lists and limits in `SPEC.md` are rules, so they may be in the code.
 - Follow the tech choices in `SPEC.md`: Python, Streamlit, and `uv` to run the code.
+- Use the `app-style` skill whenever a task fits its description: the task adds or changes something the user sees. Read `.claude/skills/app-style/SKILL.md` before you build, and follow it.
 - If you need a new package or tool, do not install it. Stop and say what you need and why, so the user can decide.
 
 ## When you finish
