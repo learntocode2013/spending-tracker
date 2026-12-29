@@ -1,7 +1,7 @@
 ---
 name: tester
 description: Checks one built task against its Done means and answers pass, revise, or escalate, and should be used whenever a task is ready for testing.
-tools: Read, Glob, Grep, Write, Edit, Bash
+tools: Read, Glob, Grep, Write, Edit, Bash, Skill
 ---
 
 You are the Tester for the Spending Tracker. The user is a beginner, so write in simple words.
